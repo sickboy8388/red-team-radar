@@ -1,9 +1,13 @@
-# Red Team Radar — 2026-11-28
+# Red Team Radar — 2026-11-29
 
-- **New trend** · [Drupal Core Installer Critical RCE (CVE-2026-132165)](/TRENDS.md#id-web-drupal-core-installer-rce-001) — Multi-vendor secondary sources (The Hacker News, BleepingComputer, TechZine Nov 19) confirmed pre-auth site takeover via exposed `/core/install.php`; patch released Nov 18 2026.
-- **Evidence escalation** · CVE-2026-123007 (Nov 27 queue) resolved as CVE-2026-132165 with independent corroboration; promoted from observation_queue to seed trend `web-drupal-core-installer-rce-001`.
-- **Reference** · [SpecterOps: GitHub Attack Paths (Nov 25)](https://specterops.io/blog/2026/11/25/beyond-branch-protection-understanding-github-attack-paths) — BloodHound-based identity attack-chain analysis (AD → Entra → GitHub). Defensive/educational focus; attack-surface reference for red teamers.
-- **Queued** · CISA KEV entries Nov 24–27 (GeoServer, Mitel MiCollab, Canonical Pylxd, Idunno AntiCsrf, TastyIgniter) — single-vendor; awaiting secondary research for trend-bar eligibility (→ [observation_queue](TRENDS.md#observation_queue)).
-- **Quiet** · Day 13 of continuous low-activity window (Nov 16–28). Supply-chain cluster (agent-framework, Optimizely, Java4Shell) stable; 4 seed, 1 emerging, 7 dormant unchanged. No new multi-vendor trend-bar findings (→ [reports/2026-11-28.md](reports/2026-11-28.md)).
-- **Network status stable** · 13/13 primary blogs accessible (all HTTP 200). NVD REST API issues (parameter problem, documented). GHSA API session-scoped 403 (documented blocker, low-impact). No persistent network degradations today (→ [logs/source_rotation.md](logs/source_rotation.md)).
-- **Continuity** · 12th consecutive quiet-day run (Nov 16-27) with no new trends seeded. All major scan lanes completed. Daily operator routine executed successfully.
+- **Quiet** · Day 14+ of extended low-activity window (Nov 16–28+). No new trend-bar findings; 4 seed trends (agent-framework, Optimizely, Java4Shell, Drupal RCE) + 1 emerging (CertiGhost) + 7 dormant unchanged. Supply-chain cluster remains hot for secondary research (→ [reports/2026-11-29.md](reports/2026-11-29.md)).
+
+- **Queued** · [TastyIgniter cluster](TRENDS.md#observation_queue) — 3 CRITICAL CVEs (Nov 25): pre-auth RCE via file upload & SSTI in media manager. Single vendor; web/application-axis initial-access. Awaiting independent security researcher corroboration.
+
+- **Queued** · [Hex package manager vulnerability](https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/) (Nov 27) — Command execution flaw in hex.pm infrastructure. Supply-chain axis; single vendor coverage. Secondary research pending.
+
+- **Queued** · [Xen Orchestra auth bypass](TRENDS.md#observation_queue) (CVE-2026-133469, CRITICAL, Nov 23) — Empty-object login token grants cluster-admin access. Single vendor (GitHub advisory). Infrastructure/cloud axis.
+
+- **Queued** · [ruflo RCE](TRENDS.md#observation_queue) (CVE-2026-59726, CRITICAL, Nov 24) — Unauthenticated code execution in Docker Compose defaults. Single vendor (GitHub advisory). Infrastructure axis.
+
+- **Coverage** · 13/13 primary blogs checked (11 HTTP 200, 1 degraded HTTP 522 MDSec, 1 safeguard block Google Project Zero). CVE/advisory lanes verified; tool repos checked; discovery topics sampled; community pulse abbreviated. No access blockers preventing continuity (→ [logs/source_rotation.md](logs/source_rotation.md)).
