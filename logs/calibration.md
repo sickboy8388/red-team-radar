@@ -10,3 +10,4 @@ Append-only. One dated line per weekly self-evaluation (see the `self-eval` skil
 2026-W33 — queue +3/-0 (live ~40, need burndown) · evidence 0, stages +0 · explore 6/7 · off-axis 0% · coverage 22/22 (18 opened, 4 degraded: CISA KEV, Outflank, Assetnote, Project Zero) · capture-leak clean · source-discovery +4/-0
 2026-W42 — queue +2/-1 (live 2) · evidence 3, stages +0 · explore 0/3 · off-axis 0% · coverage 23/24 (21 opened, 2 degraded: CISA KEV 403, GitHub API scope) · capture-leak 3/3 · source-discovery 1/1
 2026-W46 — queue +1/-2 (live 20) · evidence 0, stages -2 · explore 0/7 · off-axis 0% · coverage 13/13 (11 o, 2 d) · capture-leak 3/3 · source-discovery 0/0
+2026-W49 — queue +0/-4 (live 23, cleaned) · evidence 0, stages +0 · explore 0/7 · off-axis 0% · coverage 13/13 (11 o, 2 d) · capture-leak 0/0 · source-discovery 0/0
