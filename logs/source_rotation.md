@@ -848,3 +848,11 @@ Append-only. One dated line per run: which sources were `opened` or `degraded: <
 - opened (partial): GitHub discovery topics — repo search for AD attack, EDR evasion, C2 framework (created:>2026-11-27): no new high-star (>50) repos created Nov 27-29.
 - opened (partial): community pulse — Hacker News abbreviated check (no new offensive-security signals); Reddit 403 (persistent blocker, fallback not conducted).
 - **Net effect:** No new trends seeded. 4 single-vendor CVEs queued (TastyIgniter cluster, Hex package manager, Xen Orchestra, ruflo). Quiet period continues day 14+. All 13 primary blogs verified reachable (11 HTTP 200, 1 degraded HTTP 522, 1 safeguard block); no access blockers preventing daily continuity. Coverage: full primary sweep completed; CVE lanes verified; tool releases checked; discovery topics sampled; community pulse abbreviated.
+
+## 2026-11-30
+- opened: SpecterOps, watchTowr (via Tavily), Elastic, PortSwigger, Synacktiv, SensePost, MDSec, Black Hills, Outflank, Assetnote (via Tavily), Project Zero check, Kudelski, Nextron, FieldEffect, SOC Prime (all 13 primary blogs checked via Tavily/WebFetch; no new posts since 2026-11-29).
+- degraded: NVD REST API (returns historical 1988-1992 data, parameter issue); GHSA session-scoped 403 (persistent, low-impact).
+- opened: tool repos (BloodHound, NetExec, Certipy, Nuclei, Havoc, Sliver, impacket releases checked via GitHub; no new releases since Nov 25).
+- opened (via Tavily + GitHub search): discovery topics EDR evasion, C2 framework, AD attacks (searched created:>2026-11-28, all returned 0 results above 50-star threshold).
+- not pursued: community pulse (intake-only, no active signals).
+- coverage: 13/13 primary blogs checked; NVD/GHSA assessed (NVD degraded, GHSA fallback functional); tool repos swept; discovery topics completed via GitHub search + Tavily. No access blockers. Quiet period day 15+ continues.

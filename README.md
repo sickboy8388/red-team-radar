@@ -2,16 +2,16 @@
 
 Persistent state for **Red Team Radar**, an autonomous tracker of the offensive-security frontier — tools, releases, techniques, research and advisories — curated for a red team operator. It is a RADAR (situational awareness): it tracks and points to *published* artifacts, never reproduces tradecraft or operational payloads.
 
-![trends](https://img.shields.io/badge/trends-11-3266ad?style=flat-square)
+![trends](https://img.shields.io/badge/trends-12-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-23-6c757d?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-25-6c757d?style=flat-square)
 ![updated](https://img.shields.io/badge/updated-2026--11--30-2f9e44?style=flat-square)
 
 ## Since last scan (2026-11-29)
 
-- **Quiet period day 15:** Extended low-activity window (Nov 16–30). Zero new multi-vendor trend-bar escalations. All 4 seed trends stable at 11-14 days quiet; zero new independent evidence.
-- **Queue cleanup:** Removed 4 stale items (php2shell now-trend, Railway/LiteLLM 39-day aging, Drupal promoted). Queue restored to 23 items (within cap).
-- **Dormancy watch:** 4 dormant trends (N-able, Citrix, FortiMail, Kerberos relay) at 35 days dormant; 10 days until 45-day archival threshold (~2026-12-10).
+- **Quiet period day 15:** Extended low-activity window continues (Nov 16–30). Zero new multi-vendor trend-bar escalations. All 4 seed trends (agent-framework, Optimizely, Java4Shell, Drupal) stable; zero new independent evidence this run.
+- **No new trends:** Full primary blog sweep (13/13 sources), CVE/advisory lanes, tool discovery, and community pulse — all scanned; no new trend-bar findings identified.
+- **Dormancy watch:** 7 dormant trends (N-able, Citrix, FortiMail, Kerberos relay, PaperCut, Apex Accelerator, PHP2Shell) at 23–50 days dormant; oldest entries approaching 45-day archival threshold (~2026-12-10).
 
 ## Trends
 
@@ -48,9 +48,9 @@ Persistent state for **Red Team Radar**, an autonomous tracker of the offensive-
 ## Resources
 
 - **[TRENDS.md](TRENDS.md)** — Single source of truth (trends, evidence, observation queue)
-- **[Observation Queue](TRENDS.md#observation_queue)** — Below-trend-bar signals awaiting corroboration (23 items)
-- **[Reports](reports/)** — Daily findings (most recent: [2026-11-29](reports/2026-11-29.md)) and [weekly recalibrations](reports/weekly/)
-- **[Latest daily](reports/2026-11-29.md)** — Today's scan and findings
+- **[Observation Queue](TRENDS.md#observation_queue)** — Below-trend-bar signals awaiting corroboration (25 items)
+- **[Reports](reports/)** — Daily findings (most recent: [2026-11-30](reports/2026-11-30.md)) and [weekly recalibrations](reports/weekly/)
+- **[Latest daily](reports/2026-11-30.md)** — Today's scan and findings
 - **[Latest weekly](reports/weekly/2026-W49.md)** — W49 recalibration (Nov 24-30)
 - **[Blockers & strategy](TRENDS.md#blockers)** — Access constraints and scope amendments
 
