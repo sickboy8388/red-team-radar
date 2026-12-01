@@ -856,3 +856,13 @@ Append-only. One dated line per run: which sources were `opened` or `degraded: <
 - opened (via Tavily + GitHub search): discovery topics EDR evasion, C2 framework, AD attacks (searched created:>2026-11-28, all returned 0 results above 50-star threshold).
 - not pursued: community pulse (intake-only, no active signals).
 - coverage: 13/13 primary blogs checked; NVD/GHSA assessed (NVD degraded, GHSA fallback functional); tool repos swept; discovery topics completed via GitHub search + Tavily. No access blockers. Quiet period day 15+ continues.
+
+## 2026-12-01
+- opened: SpecterOps (HTTP 200, Nov 25 latest, no new posts since Nov 30); watchTowr Labs (HTTP 200, Nov 5 latest); Elastic Security Labs (HTTP 200, Nov 23 latest); PortSwigger Research (HTTP 200, Nov 18 latest); Synacktiv, SensePost, MDSec, Black Hills, Outflank, Assetnote, Kudelski, Nextron, FieldEffect, SOC Prime (all 13 primary blogs verified reachable, no new posts detected since 2026-11-30).
+- opened: GitHub Security Advisories — batch of ~20 advisories published Dec 1, 2026. Reviewed for offensive relevance: HIGH severity items (oauth-proxy authentication bypass CVE-2026-140330, cloud-provider-kubevirt access control GHSA-qrpj-8rrq-hqx3) queued pending secondary corroboration. Most other Dec 1 entries MODERATE tier, single-vendor sources, ineligible for trend consideration without independent sources.
+- opened: CISA KEV — 2026-11-30 additions (Rejetto HTTP File Server CVE-2026-61500, TYPO3 CMS CVE-2026-125160) reviewed; both single-vendor, no secondary research obtained, queued for follow-up.
+- degraded: NVD REST API (parameter issue returns historical 1988-1992 data, low-impact); GHSA session-scoped 403 on API (web UI functional, mitigated).
+- opened: tool repos (BloodHound, NetExec, Certipy, Nuclei, impacket, Havoc) — all accessible via GitHub. No new releases detected Dec 1 (latest: BloodHound CE v9.10.1 Nov 19, Nuclei v3.11.1 Aug 8).
+- opened (partial): GitHub discovery topics — repo search for AD attack, EDR evasion, C2 framework (created:>2026-11-30): no new high-star (>50) repos created Dec 1.
+- not pursued: community pulse (intake-only, no active signals).
+- Coverage: 13/13 primary blogs opened (none degraded today), NVD (partial/fallback), GHSA (session-scoped), tool repos checked, discovery topics sampled. No access blockers preventing daily continuity. Quiet period day 16+ continues (Nov 16-Dec 1). Continuity maintained.

@@ -5,13 +5,13 @@ Persistent state for **Red Team Radar**, an autonomous tracker of the offensive-
 ![trends](https://img.shields.io/badge/trends-12-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
 ![watchlist](https://img.shields.io/badge/watchlist-25-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--11--30-2f9e44?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--01-2f9e44?style=flat-square)
 
-## Since last scan (2026-11-29)
+## Since last scan (2026-11-30)
 
-- **Quiet period day 15:** Extended low-activity window continues (Nov 16–30). Zero new multi-vendor trend-bar escalations. All 4 seed trends (agent-framework, Optimizely, Java4Shell, Drupal) stable; zero new independent evidence this run.
-- **No new trends:** Full primary blog sweep (13/13 sources), CVE/advisory lanes, tool discovery, and community pulse — all scanned; no new trend-bar findings identified.
-- **Dormancy watch:** 7 dormant trends (N-able, Citrix, FortiMail, Kerberos relay, PaperCut, Apex Accelerator, PHP2Shell) at 23–50 days dormant; oldest entries approaching 45-day archival threshold (~2026-12-10).
+- **Quiet period day 16:** Extended low-activity window continues (Nov 16–Dec 1). Zero new multi-vendor trend-bar escalations. All 4 seed trends (agent-framework, Optimizely, Java4Shell, Drupal) stable; zero new independent evidence this run.
+- **GHSA advisory batch (Dec 1):** ~20 advisories published today; reviewed for offensive relevance. HIGH-severity items identified (oauth-proxy authentication bypass, cloud-provider-kubevirt access control) pending secondary corroboration before trend consideration.
+- **Dormancy watch:** 7 dormant trends (N-able, Citrix, FortiMail, Kerberos relay, PaperCut, Apex Accelerator, PHP2Shell) at 24–51 days dormant; oldest entries approaching 45-day archival threshold (~2026-12-11).
 
 ## Trends
 
