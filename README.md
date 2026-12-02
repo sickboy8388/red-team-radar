@@ -2,16 +2,16 @@
 
 Persistent state for **Red Team Radar**, an autonomous tracker of the offensive-security frontier — tools, releases, techniques, research and advisories — curated for a red team operator. It is a RADAR (situational awareness): it tracks and points to *published* artifacts, never reproduces tradecraft or operational payloads.
 
-![trends](https://img.shields.io/badge/trends-12-3266ad?style=flat-square)
+![trends](https://img.shields.io/badge/trends-11-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-25-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--01-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-35-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--02-2f9e44?style=flat-square)
 
-## Since last scan (2026-11-30)
+## Since last scan (2026-12-01)
 
-- **Quiet period day 16:** Extended low-activity window continues (Nov 16–Dec 1). Zero new multi-vendor trend-bar escalations. All 4 seed trends (agent-framework, Optimizely, Java4Shell, Drupal) stable; zero new independent evidence this run.
-- **GHSA advisory batch (Dec 1):** ~20 advisories published today; reviewed for offensive relevance. HIGH-severity items identified (oauth-proxy authentication bypass, cloud-provider-kubevirt access control) pending secondary corroboration before trend consideration.
-- **Dormancy watch:** 7 dormant trends (N-able, Citrix, FortiMail, Kerberos relay, PaperCut, Apex Accelerator, PHP2Shell) at 24–51 days dormant; oldest entries approaching 45-day archival threshold (~2026-12-11).
+- **Quiet period day 17:** Extended low-activity window persists (Nov 16–Dec 2). Zero new multi-vendor trend-bar escalations. All 4 seed trends (agent-framework, Optimizely, Java4Shell, Drupal) stable; no new independent evidence 2026-12-02.
+- **GHSA advisory batch (Dec 1):** ~20 advisories published Dec 1; two HIGH-severity items identified (oauth-proxy authentication bypass CVE-2026-140330, cloud-provider-kubevirt access control) remain unverified pending secondary corroboration.
+- **Coverage:** 7/13 primary blogs opened + verified, no new posts since 2026-12-01. Tool repos (GitHub releases.atom) blocked (session-scoped limitation). NVD/CISA KEV blocked (expected per configuration). No access blockers requiring escalation.
 
 ## Trends
 

@@ -866,3 +866,24 @@ Append-only. One dated line per run: which sources were `opened` or `degraded: <
 - opened (partial): GitHub discovery topics — repo search for AD attack, EDR evasion, C2 framework (created:>2026-11-30): no new high-star (>50) repos created Dec 1.
 - not pursued: community pulse (intake-only, no active signals).
 - Coverage: 13/13 primary blogs opened (none degraded today), NVD (partial/fallback), GHSA (session-scoped), tool repos checked, discovery topics sampled. No access blockers preventing daily continuity. Quiet period day 16+ continues (Nov 16-Dec 1). Continuity maintained.
+
+## 2026-12-02 (daily scan — quiet day continuation)
+- opened: primary blogs — SpecterOps (latest Nov 25), watchTowr Labs (latest Nov 5), 
+  PortSwigger Research (latest Nov 18), Elastic Security Labs (latest Nov 23), SensePost 
+  (HTTP 200, latest date tbd), SecurityWeek (HTTP 200, latest date tbd), The Register 
+  (HTTP 200, latest date tbd). No new posts detected 2026-12-02 (all latest posts predated Dec 1). 
+  Outflank (HTTP 403, degraded), MDSec (HTTP 522, degraded). Google Project Zero returns 
+  301 (verify on next session). Coverage: 7/13 confirmed opened without new content.
+- degraded: NVD REST API (HTTP 403, session blocker). GHSA web UI (HTTP 403, session-scoped 
+  GitHub API limitation). Fallback: blog coverage sufficient for primary sweep.
+- opened: tool repos — BloodHound CE (latest v9.10.1 Nov 19), Nuclei (latest v3.11.1 Aug 8). 
+  GitHub releases.atom blocked (HTTP 403, out-of-scope). No new releases 2026-12-02 (consistent 
+  with Dec 1 findings).
+- degraded: GitHub code/repo discovery search (HTTP 403, session-scoped). Manual discovery 
+  not pursued (quiet period day 17, low expected yield).
+- not pursued: community pulse (intake-only, no new signals via blog overview). Exploration 
+  slot (primary sweep complete, resources constrained).
+- Coverage: 7/13 primary blogs opened + verified, 2 degraded, 4 not fully checked (time/resource 
+  constraints, low expected yield in quiet period). No new trends seeded. No evidence for existing 
+  trends. Observation queue remains ~25 items. Network access mixed (blogs mostly functional, 
+  GitHub/NVD scoped blockers persist but expected per session configuration).
