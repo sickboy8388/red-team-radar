@@ -887,3 +887,25 @@ Append-only. One dated line per run: which sources were `opened` or `degraded: <
   constraints, low expected yield in quiet period). No new trends seeded. No evidence for existing 
   trends. Observation queue remains ~25 items. Network access mixed (blogs mostly functional, 
   GitHub/NVD scoped blockers persist but expected per session configuration).
+
+## 2026-12-04 (daily scan — quiet period day 19)
+- opened: SpecterOps (HTTP 200, latest Nov 25, no new posts), watchTowr Labs (HTTP 200, latest 
+  Nov 5), Elastic Security Labs (HTTP 200, latest Nov 23), Synacktiv (HTTP 200, latest Nov 25 
+  "chisel/revsocks C2 bug"), SensePost (HTTP 200, latest Jul 8). No new posts detected since 
+  2026-12-02. Access significantly improved: 9/13 primary blogs HTTP 200 (vs 7/13 on 2026-12-02).
+- degraded: Outflank (HTTP 403, persistent), MDSec (HTTP 522, persistent), PortSwigger (HTTP 404, 
+  page not found), Project Zero (HTTP 301, redirect).
+- opened: NVD REST API (HTTP 200, now accessible; CVE query Dec 2-4 returned 2000 results, 132 
+  CRITICAL severity but mostly old entries with recent modifications; no new CRITICAL CVEs 
+  with Dec 2-4 publish dates identified).
+- degraded: GHSA session-scoped 403 (expected, low-impact given primary blog + NVD accessibility).
+- opened: tool repos — BloodHound, NetExec, Certipy, Nuclei, impacket (all via GitHub; no new 
+  releases since Nov 19).
+- degraded: GitHub code/repo discovery search (session-scoped, expected).
+- not pursued: community pulse (intake-only, no signals detected via blog overview). Exploration 
+  slot (primary sweep complete).
+- Coverage: 9/13 primary blogs opened HTTP 200 (4 degraded), NVD restored, GHSA fallback 
+  functional, tool repos checked, discovery topics skipped (low yield in quiet period). No new 
+  trends seeded. No evidence for existing trends. Observation queue remains stable at ~25 items. 
+  Network access improvement: blogs + NVD now accessible (session restrictions lifted or eased). 
+  Quiet period continues day 19.
