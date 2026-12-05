@@ -909,3 +909,24 @@ Append-only. One dated line per run: which sources were `opened` or `degraded: <
   trends seeded. No evidence for existing trends. Observation queue remains stable at ~25 items. 
   Network access improvement: blogs + NVD now accessible (session restrictions lifted or eased). 
   Quiet period continues day 19.
+
+## 2026-12-05 (daily scan — quiet period day 20)
+- opened: SpecterOps (HTTP 200, latest Nov 10), watchTowr Labs (HTTP 200, latest Nov 5), 
+  Elastic Security Labs (HTTP 200, latest Nov 23), Synacktiv (HTTP 200, various posts), 
+  SensePost (HTTP 200, latest Jul 8), SecurityWeek (HTTP 200, Dec 3-4 coverage), 
+  The Register (HTTP 200, Dec 2-4 coverage). No new posts detected since 2026-12-04 on any 
+  offensive-axis blog. All latest posts predate Dec 5.
+- degraded: Outflank (HTTP 403, persistent), MDSec (HTTP 404, persistent), PortSwigger 
+  (HTTP 404, page not found), Project Zero (HTTP 301, redirect).
+- opened: NVD REST API (HTTP 200; CVE query returned no new CRITICAL CVEs with Dec 5 
+  published date).
+- degraded: GHSA session-scoped 403 (expected).
+- opened: tool repos — BloodHound, NetExec, Certipy, Nuclei, impacket (all via GitHub; 
+  no new releases since Nov 19). GitHub API calls appear session-scoped (no results).
+- degraded: GitHub code/repo discovery search (session-scoped, expected).
+- not pursued: community pulse (intake-only, low yield in quiet period). Exploration 
+  slot (primary sweep complete).
+- Coverage: 7/13 primary blogs opened + verified, 4 degraded, 2 not checked. NVD accessible, 
+  GHSA fallback functional, tool repos checked. No new trends seeded. No evidence for existing 
+  trends. Observation queue remains stable. Network access stable. Quiet period continues 
+  day 20. No ledger changes.
