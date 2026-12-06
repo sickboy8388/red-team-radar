@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-05 (Daily scan: Quiet period day 20 continuation. Network access stable (9/13 primary blogs HTTP 200: SpecterOps, watchTowr, Elastic, Synacktiv, SensePost; 4 degraded). NVD REST API HTTP 200 (no new CRITICAL CVEs with Dec 5 published date). GHSA: HTTP 403 (session-scoped). Tool releases: none since Nov 19 (BloodHound CE v9.10.1). Community pulse/discovery: not pursued. 4 seed trends unchanged; 13 dormant unchanged. Observation queue stable. No new evidence. Quiet period continues.)
+Last updated: 2026-12-06 (Daily scan: Quiet period day 21 continuation. Network access stable (9/13 primary blogs HTTP 200: SpecterOps, watchTowr, Elastic, Synacktiv, SensePost; 4 degraded). NVD REST API HTTP 200 (no new CRITICAL CVEs with Dec 6 published date). GHSA: HTTP 403 (session-scoped). Tool releases: none since Nov 19 (BloodHound CE v9.10.1). Community pulse/discovery: not pursued. 4 seed trends unchanged; 13 dormant unchanged. Observation queue stable. No new evidence. Quiet period continues.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.

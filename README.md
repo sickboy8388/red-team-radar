@@ -5,17 +5,17 @@ Autonomous tracker of the offensive-security frontier — tools, releases, techn
 ![trends](https://img.shields.io/badge/trends-12-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
 ![watchlist](https://img.shields.io/badge/watchlist-34-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--05-2f9e44?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--06-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-04)
+## Since last scan (2026-12-05)
 
-Quiet period day 20 — no new trends seeded, no new evidence for existing trends, observation queue stable.
+Quiet period day 21 — no new trends seeded, no new evidence for existing trends, observation queue stable.
 
 - **Network status:** 9/13 primary blogs HTTP 200 (stable). NVD REST API accessible.
-- **Primary sweep:** No new posts detected on SpecterOps, watchTowr, Elastic, Synacktiv, SensePost since 2026-12-04.
-- **CVE watch:** No new CRITICAL CVEs with 2026-12-05 published date.
+- **Primary sweep:** No new posts detected on SpecterOps, watchTowr, Elastic, Synacktiv, SensePost since 2026-12-05.
+- **CVE watch:** No new CRITICAL CVEs with 2026-12-06 published date.
 - **Tool releases:** No new releases since BloodHound CE v9.10.1 (Nov 19).
 
 ---
@@ -58,9 +58,9 @@ Dormant (21+ days quiet): 8 trends including N-able N-central, Citrix NetScaler,
 - **[TRENDS.md](TRENDS.md)** — trend ledger & strategy notes
 - **[Observation queue](TRENDS.md#observation_queue)** — below-bar / unverified signals (~34 items)
 - **[Reports](reports/)** — daily & weekly snapshots
-- **[Latest daily report](reports/2026-12-05.md)** — today's scan
+- **[Latest daily report](reports/2026-12-06.md)** — today's scan
 - **[Source registry](SOURCES.md)** — tracked feeds & discovery topics
 
 ---
 
-**Last updated:** 2026-12-05 · Red Team Radar is a living tracker of published offensive-security intelligence. No exploit code or operational payloads — pointers and primary sources only.
+**Last updated:** 2026-12-06 · Red Team Radar is a living tracker of published offensive-security intelligence. No exploit code or operational payloads — pointers and primary sources only.

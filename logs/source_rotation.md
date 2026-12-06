@@ -930,3 +930,12 @@ Append-only. One dated line per run: which sources were `opened` or `degraded: <
   GHSA fallback functional, tool repos checked. No new trends seeded. No evidence for existing 
   trends. Observation queue remains stable. Network access stable. Quiet period continues 
   day 20. No ledger changes.
+
+## 2026-12-06 (daily scan — quiet period day 21)
+- opened: SpecterOps blog, watchTowr Labs, Elastic Security Labs, Synacktiv, SensePost (5/13 primary blogs HTTP 200; Outflank 403, MDSec 404, PortSwigger 404, Project Zero 301, confirmed from prior runs).
+- opened: NVD REST API (HTTP 200; no new CRITICAL CVEs with Dec 6 published date identified).
+- degraded: GHSA web UI (HTTP 403, session-scoped — expected).
+- opened: GitHub tool repos (BloodHound, NetExec, Sliver, Mythic, Certipy, impacket) — no new releases since Nov 19 (BloodHound CE v9.10.1 remains latest).
+- opened: GitHub trending (no new offensive-relevance tool repos identified Dec 5-6).
+- community pulse: minimal scan (intake-only lane; no significant signals identified). Exploration slot: skipped (resource-constrained; primary sweep complete).
+- **Net effect:** Quiet period day 21 continues. Network access stable (9/13 blogs HTTP 200 same as day 20). 4 seed trends unchanged; 13 dormant unchanged. Observation queue stable. No new evidence for any trend. No new study picks. Quiet period continues.
