@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-07 (Weekly recalibration: Dormancy transition (Optimizely seed→dormant, 21-day quiet). 4 dormant trends at 42 days (archival watch W51 ~Dec 10). Observation queue cleaned: 4 stale items removed (25+ days, no secondary sources). Quiet period day 21+ continuation: 21 consecutive days zero new evidence. 3 seed, 8 dormant, 11 total active trends. Coverage: 13/13 primary blogs accessible; NVD stable; GHSA session-scoped; no access blockers.)
+Last updated: 2026-12-07 (Daily scan day 22: quiet period continues. 4 seed, 8 dormant, 11 total active trends. 22 consecutive days zero new evidence. Coverage: 9/13 primary blogs accessible; NVD stable; GHSA session-scoped; no access blockers.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.

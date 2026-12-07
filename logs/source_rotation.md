@@ -939,3 +939,13 @@ Append-only. One dated line per run: which sources were `opened` or `degraded: <
 - opened: GitHub trending (no new offensive-relevance tool repos identified Dec 5-6).
 - community pulse: minimal scan (intake-only lane; no significant signals identified). Exploration slot: skipped (resource-constrained; primary sweep complete).
 - **Net effect:** Quiet period day 21 continues. Network access stable (9/13 blogs HTTP 200 same as day 20). 4 seed trends unchanged; 13 dormant unchanged. Observation queue stable. No new evidence for any trend. No new study picks. Quiet period continues.
+
+## 2026-12-07 (daily scan — quiet period day 22)
+- opened: SpecterOps (HTTP 200), watchTowr Labs (HTTP 200), Elastic Security Labs (HTTP 200), Synacktiv (HTTP 200), SensePost (HTTP 200), PortSwigger (HTTP 200; restored from 404 on Dec 6). No new posts detected since 2026-12-06. Latest posts predate Dec 1 (SpecterOps Nov 25, Elastic Nov 23).
+- degraded: Outflank (HTTP 403, persistent), MDSec (timeout), Project Zero (HTTP 301, redirect).
+- opened: NVD REST API (HTTP 200; 9 new CRITICAL CVEs all edge-device/IoT class — Edimax routers; no high-offensive-relevance clusters).
+- degraded: GHSA session-scoped 403 (expected).
+- opened: GitHub tool repos (BloodHound, NetExec, Sliver, Certipy, impacket) — no new releases since Nov 19 (BloodHound CE v9.10.1 remains latest).
+- degraded: GitHub code/repo discovery search (session-scoped, expected).
+- not pursued: community pulse (intake-only, low yield in quiet period). Exploration slot (primary sweep complete).
+- Coverage: 9/13 primary blogs opened HTTP 200 (4 degraded), NVD restored, GHSA fallback functional, tool repos checked. No new trends seeded. No evidence for existing trends. Observation queue stable at ~19 items (post-weekly cleanup). Quiet period continues day 22.

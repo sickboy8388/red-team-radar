@@ -9,45 +9,59 @@ Autonomous tracker of the offensive-security frontier — tools, releases, techn
 
 ---
 
-## Weekly recalibration (2026-W50)
+## Since last scan (2026-12-07)
 
-Dormancy transition: **Optimizely** moved seed → dormant (21-day quiet threshold). Archival watch: 4 dormant trends at 42 days (N-able, Citrix, FortiMail, Kerberos relay) approaching 45-day threshold ~Dec 10.
-
-- **Stage moves:** Optimizely seed → dormant (21 days quiet since Nov 16, no new independent evidence).
-- **Queue cleanup:** 4 stale items removed (Barracuda, @enspirit/elo, Keycloak, stanza — 32 days old, single-vendor, no secondary sources).
-- **Archival due W51:** N-able, Citrix, FortiMail, Kerberos relay at 42 days dormant; will reach 45-day archival threshold ~Dec 10 if silent.
-- **Quiet period:** 21+ consecutive days (Nov 16–Dec 6) with zero new independent evidence. Year-end pattern; coverage stable.
+- **Day 22 quiet period** — no new trends seeded, no evidence appended to existing trends, observation queue stable.
+- **Weekly archival watch activated** — 4 dormant trends (N-able, Citrix, FortiMail, Kerberos relay) trending toward 45-day archival ~Dec 10–12 if no new evidence surfaces.
+- **Network stable** — 9/13 primary blogs HTTP 200; NVD accessible; no new access blockers.
+- **Tool releases unchanged** — BloodHound CE v9.10.1 (Nov 19) remains latest across tracked repos.
 
 ---
 
 ## Active trends
 
-**seed 4 · dormant 8 · total 12**
+**seed 3 · dormant 8**
 
-Recent activity in [TRENDS.md](TRENDS.md):
-
-- **[Microsoft agent-framework PyPI Supply-Chain Attack](TRENDS.md#initial-access-agent-framework-001)** *(seed)* — Nov 17, 2026 · credential stealer on PyPI
-- **[Optimizely Web Experimentation Supply-Chain Attack](TRENDS.md#initial-access-optimizely-001)** *(seed)* — Nov 16, 2026 · JavaScript injection, 178-org impact
-- **[Java4Shell OpenJDK Base64 RCE](TRENDS.md#web-java4shell-001)** *(seed)* — Nov 18, 2026 · pre-auth RCE on Keycloak, Jenkins, Jira
-- **[Drupal Core Installer Critical RCE](TRENDS.md#web-drupal-core-installer-rce-001)** *(seed)* — Nov 19, 2026 · CVE-2026-132165, pre-auth site takeover
-
-Dormant (21+ days quiet): 8 trends including N-able N-central, Citrix NetScaler, FortiMail, Kerberos Relay, PaperCut, Apex Accelerator, PHP2Shell.
+| Trend | Stage | Latest signal |
+|-------|-------|---|
+| [Microsoft agent-framework PyPI Supply-Chain Attack](TRENDS.md#id-initial-access-agent-framework-001) | seed | [2026-11-17](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi) |
+| [Java4Shell OpenJDK Base64 RCE (CVE-2026-114938)](TRENDS.md#id-web-java4shell-001) | seed | [2026-11-18](https://blog.qualys.com/vulnerabilities-threat-research/2026/11/17/how-to-find-mitigate-and-patch-the-critical-java4shell-flaw-cve-2026-114938-now) |
+| [Drupal Core Installer Critical RCE (CVE-2026-132165)](TRENDS.md#id-web-drupal-core-installer-rce-001) | seed | [2026-11-19](https://drupal.org/sa-core-2026-017) |
+| [N-able N-central Pre-Auth RCE (CVE-2026-86218)](TRENDS.md#id-initial-access-nable-ncentral-001) | dormant | [2026-10-03](https://arcticwolf.com/resources/blog/cve-2026-86218/) |
+| [Citrix NetScaler ADC/Gateway Pre-Auth RCE (CVE-2026-88771/88772)](TRENDS.md#id-initial-access-citrix-netscaler-001) | dormant | [2026-10-03](https://labs.watchtowr.com/oh-look-the-foot-gun-went-off-again-citrix-netscaler-preauth-command-injection-cve-2026-88771/) |
+| [Fortinet FortiMail Pre-Auth Arbitrary File Write (CVE-2026-104286)](TRENDS.md#id-initial-access-fortimail-001) | dormant | [2026-10-03](https://www.securityweek.com/exploited-fortinet-fortimail-zero-day-calls-for-urgent-action/) |
+| [Kerberos Relay via DNS CNAME Abuse (CVE-2026-20929)](TRENDS.md#id-identity-kerberos-relay-dns-cname-001) | dormant | [2026-10-03](https://www.crowdstrike.com/en-us/blog/detecting-kerberos-relay-attack-via-dns-cname-abuse/) |
+| [PaperCut NG/MF Pre-Auth RCE Chain (CVE-2026-82077/82078/81578)](TRENDS.md#id-initial-access-papercut-001) | dormant | [2026-10-11](https://labs.watchtowr.com/death-by-a-thousand-papercuts-papercut-pre-auth-rce-chain-and-patch-bypasses-wt-2026-0141-0144-cve-2026-82077-cve-2026-82078-cve-2026-81578/) |
+| [REF8801 Apex Accelerator Malicious npm Packages](TRENDS.md#id-initial-access-apex-accelerator-001) | dormant | [2026-10-12](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages) |
+| [PHP2Shell RCE (CVE-2026-109618/109619)](TRENDS.md#id-web-php2shell-001) | dormant | [2026-10-22](https://www.elastic.co/security-labs/threat-command/php2shell-assessing-elastic-detection-coverage) |
+| [Optimizely Web Experimentation Supply-Chain Attack (CVE-2026-OPTIMJACK)](TRENDS.md#id-initial-access-optimizely-001) | dormant | [2026-11-16](https://www.bleepingcomputer.com/news/security/optimizely-supply-chain-attack-delivers-malware-to-cnn-fox-news-bbc-salesforce-sites/) |
 
 ---
 
 ## Tools & releases
 
-- **[BloodHound](https://github.com/SpecterOps/BloodHound)** — v9.10.1 (Nov 19) · ADCS ESC11/16 detection
-- **[NetExec](https://github.com/Pennyw0rth/NetExec)** — Active · AD/SMB enumeration & exploitation
-- **[Certipy](https://github.com/ly4k/Certipy)** — Active · ADCS exploitation
-- **[Nuclei](https://github.com/projectdiscovery/nuclei)** — v3.11.1 (Aug 8) · vulnerability scanning
-- **[impacket](https://github.com/fortra/impacket)** — Active · network protocol library
+- **[BloodHound CE](https://github.com/SpecterOps/BloodHound)** — v9.10.1 (Nov 19) · ADCS ESC11/16 detection, graph export, Prometheus metrics
+- **[Sliver](https://github.com/BishopFox/sliver)** — v1.7.8 (Oct 3) · OPFOR object file scripting, shell handling, tunnel hardening
+- **[Nuclei](https://github.com/projectdiscovery/nuclei)** — v3.11.0 (Jul 6) · Unsigned JavaScript-protocol templates require signing
+- **[NetExec](https://github.com/Pennyw0rth/NetExec)** · [Certipy](https://github.com/ly4k/Certipy) · [impacket](https://github.com/fortra/impacket)** — No new releases Dec 1-7
 
 ---
 
 ## Worth studying
 
-- [2026-11-13](https://github.com/SpecterOps/BloodHound/releases/tag/v9.10.0-rc1) — **BloodHound v9.10.0-rc** · New ADCS attack-surface detection (ESC11/16)
+- [BloodHound v9.10.0-rc (Nov 9)](https://github.com/SpecterOps/BloodHound/releases/tag/v9.10.0-rc1) — New ADCS attack-surface detection (ESC11/16); expands identity-axis operational coverage
+- [adshell-rs (Nov 2)](https://github.com/g0h4n/adshell-rs) — Interactive AD shell & attack toolkit (Rust); RBCD, computer account manipulation, DCSync, Shadow Credentials over LDAP(S)
+- [Process Parameter Poisoning "P3" (SensePost, Jul 6)](https://sensepost.com/blog/2026/process-parameter-poisoning/) — Novel injection via process startup fields + thread context, reduced EDR footprint against 4 major platforms
+
+---
+
+## References
+
+- **Trend ledger**: [TRENDS.md](TRENDS.md)
+- **Observation queue**: [TRENDS.md#observation_queue](TRENDS.md#observation_queue)
+- **Reports archive**: [reports/](reports/)
+- **Latest daily**: [reports/2026-12-07.md](reports/2026-12-07.md)
+- **Latest weekly**: [reports/weekly/2026-W50.md](reports/weekly/2026-W50.md)
 - [2026-11-05](https://github.com/g0h4n/adshell-rs) — **adshell-rs** · Interactive AD Shell & Attack Toolkit (Rust)
 - [2026-08-13](https://specterops.io/blog/2026/08/13/chromium-extension-c2-persistence/) — **Attack of The Extensions** · Chromium extensions as persistent C2
 
