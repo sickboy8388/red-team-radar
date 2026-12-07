@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-06 (Daily scan: Quiet period day 21 continuation. Network access stable (9/13 primary blogs HTTP 200: SpecterOps, watchTowr, Elastic, Synacktiv, SensePost; 4 degraded). NVD REST API HTTP 200 (no new CRITICAL CVEs with Dec 6 published date). GHSA: HTTP 403 (session-scoped). Tool releases: none since Nov 19 (BloodHound CE v9.10.1). Community pulse/discovery: not pursued. 4 seed trends unchanged; 13 dormant unchanged. Observation queue stable. No new evidence. Quiet period continues.)
+Last updated: 2026-12-07 (Weekly recalibration: Dormancy transition (Optimizely seed→dormant, 21-day quiet). 4 dormant trends at 42 days (archival watch W51 ~Dec 10). Observation queue cleaned: 4 stale items removed (25+ days, no secondary sources). Quiet period day 21+ continuation: 21 consecutive days zero new evidence. 3 seed, 8 dormant, 11 total active trends. Coverage: 13/13 primary blogs accessible; NVD stable; GHSA session-scoped; no access blockers.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.
@@ -129,9 +129,10 @@ Seed the ledger by running the daily routine. Each trend block looks like:
   - 2026-11-17 — https://www.stepsecurity.io/blog/miasma-worm-hits-microsoft-again-azure-functions-action-and-72-other-repositories-disabled-after-supply-chain-attack-targeting-ai-coding-agents — StepSecurity: incident response and cross-repository supply-chain correlation.
 
 ### id: initial-access-optimizely-001 — Optimizely Web Experimentation Supply-Chain Attack (CVE-2026-OPTIMJACK, Nov 2026)
-- stage: seed
+- stage: dormant
 - confidence: high
 - last_evidence: 2026-11-16
+- dormancy_entered: 2026-12-07
 - aliases: [OPTIMJACK, Optimizely injection, web platform compromise, 178-org attack, crypto clipper, card skimmer]
 - notes: Adversary exploited flaw in Optimizely Web Experimentation platform account registration flow, injecting malicious JavaScript (OPTIMJACK) into customer projects on Nov 16, 2026. Attack window: approximately 04:21–21:52 UTC (17.5 hours). Affected ~178 organizations spanning major brands: Zoom, BBC, CNN, HSBC, IKEA, Ledger, Equifax, Salesforce, GitLab, plus many others. Payload (30 KB): multi-purpose JavaScript module with crypto address clipper, payment card skimmer, cookie stealer, screenshot stealer, iOS exploit kits. No authentication required—all site visitors during injection window exposed to payload. Crypto losses tracked to attacker wallets totaled ~$7,040 by Nov 16 afternoon (incomplete accounting). Attribution unconfirmed but linked to prior supply-chain actor. Remediation completed by 21:52 UTC. High offensive relevance: web/supply-chain attack affecting global customer base; multiple attack modules (financial theft, session compromise, mobile exploitation).
 - evidence:
@@ -181,14 +182,10 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 <!-- Below-bar / unverified signals. Cap ~25. Line format:
 - YYYY-MM-DD — https://... — context — [unverified | N groups so far] -->
 
-- 2026-11-05 — https://labs.watchtowr.com/barracuda-networks-is-your-new-best-friend-barracuda-email-security-gateway-pre-auth-remote-root-rce-cve-2026-116606-cve-2026-111560/ — Barracuda Email Security Gateway pre-auth RCE (CVE-2026-116606/111560). Edge device/mail appliance, initial-access axis. Single vendor (watchTowr) at this hour; awaiting secondary research-firm coverage for trend-bar eligibility (≥3 independent sources + concrete artifact).
 - 2026-11-29 — https://github.com/advisories/GHSA-? — TastyIgniter cluster (CVE-2026-69179, CVE-2026-69178, CVE-2026-69181, 3 CRITICAL Nov 25): Remote code execution via file upload + server-side template injection + path traversal in media manager. Web/application-axis initial-access. Single vendor (GitHub advisory); awaiting independent security researcher coverage and exploitation context.
 - 2026-11-29 — https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/ — Hex package manager vulnerability (Nov 27, SecurityWeek): Command execution flaw in hex.pm infrastructure enabled attackers to run commands on web servers. Supply-chain axis; single vendor coverage. Awaiting independent security researcher analysis and attack-surface scope verification.
 - 2026-11-29 — https://github.com/advisories/GHSA-? — CVE-2026-133469 (Xen Orchestra, CRITICAL, Nov 23): Authentication bypass via empty-object login token; cluster-admin access. Virtualization/infrastructure axis. Single vendor (GitHub advisory); awaiting exploitation context and patch availability.
 - 2026-11-29 — https://github.com/advisories/GHSA-? — CVE-2026-59726 (ruflo, CRITICAL, Nov 24): Unauthenticated remote code execution in default Docker Compose deployments. Infrastructure/supply-chain axis. Single vendor (GitHub advisory); awaiting independent corroboration and deployment prevalence assessment.
-- 2026-11-05 — https://github.com/advisories — @enspirit/elo npm (2 CRITICAL: GHSA-33r5-xmm8-v6x5 CVE-2026-44267, GHSA-7w38-ggh5-v542 CVE-2026-44266): Sandbox escape + unescaped interpolation enable arbitrary code execution in Node.js/browser environments. Supply-chain/initial-access axis. Single vendor (GitHub advisory), awaiting independent security researcher confirmation and exploit chain documentation.
-- 2026-11-05 — https://nvd.nist.gov/vuln/detail/CVE-2026-11800 — Keycloak (CVE-2026-11800, CVSS 8.1 HIGH): JWT Authorization Grant algorithm confusion allows signature bypass and unauthorized access token forgery; affects 26.6.x. Identity/auth attack surface. Single vendor (NVD/MITRE), no exploitation reported yet; awaiting secondary researcher analysis and real-world exploitation status.
-- 2026-11-05 — https://github.com/advisories — stanza (Python, CVE-2026-115878, CVSS 7.5 HIGH): Pickle deserialization in model loaders allows arbitrary code execution when loading pretrained models. Web/supply-chain/deserialization RCE axis. Single vendor (GitHub advisory), awaiting secondary researcher coverage and exploitation chain verification.
 - 2026-11-20 — **BURNDOWN**: CVE-2026-96951 (Windows IKE RCE, Oct 15, 36 days quiet; CISA KEV + active exploitation Oct 15, but no secondary vendor technical analysis obtained; patches likely deployed by now, exploitation window closed).
 - 2026-11-20 — **BURNDOWN**: CVE-2026-109894..110373 (Oct 19 WordPress plugin cluster, 32 days old; 8 single-vendor NVD items, all low offensive-relevance tier without supply-chain context; zero independent researcher follow-up; defer to web-app-focused radar).
 - 2026-11-20 — **BURNDOWN**: CVE-2026-110392 (Samsung QA-Board, Oct 15, 36 days; single vendor, appliance-class IoT device, no active exploitation observed; defer to IoT-specialist radar).

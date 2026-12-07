@@ -2,21 +2,21 @@
 
 Autonomous tracker of the offensive-security frontier — tools, releases, techniques, research, and advisories.
 
-![trends](https://img.shields.io/badge/trends-12-3266ad?style=flat-square)
+![trends](https://img.shields.io/badge/trends-11-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-34-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--06-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-19-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--07-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-05)
+## Weekly recalibration (2026-W50)
 
-Quiet period day 21 — no new trends seeded, no new evidence for existing trends, observation queue stable.
+Dormancy transition: **Optimizely** moved seed → dormant (21-day quiet threshold). Archival watch: 4 dormant trends at 42 days (N-able, Citrix, FortiMail, Kerberos relay) approaching 45-day threshold ~Dec 10.
 
-- **Network status:** 9/13 primary blogs HTTP 200 (stable). NVD REST API accessible.
-- **Primary sweep:** No new posts detected on SpecterOps, watchTowr, Elastic, Synacktiv, SensePost since 2026-12-05.
-- **CVE watch:** No new CRITICAL CVEs with 2026-12-06 published date.
-- **Tool releases:** No new releases since BloodHound CE v9.10.1 (Nov 19).
+- **Stage moves:** Optimizely seed → dormant (21 days quiet since Nov 16, no new independent evidence).
+- **Queue cleanup:** 4 stale items removed (Barracuda, @enspirit/elo, Keycloak, stanza — 32 days old, single-vendor, no secondary sources).
+- **Archival due W51:** N-able, Citrix, FortiMail, Kerberos relay at 42 days dormant; will reach 45-day archival threshold ~Dec 10 if silent.
+- **Quiet period:** 21+ consecutive days (Nov 16–Dec 6) with zero new independent evidence. Year-end pattern; coverage stable.
 
 ---
 
