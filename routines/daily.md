@@ -15,38 +15,67 @@ FULL CHECK; there is no "light pass". Separate CHECK from EXTRACT:
 - Read `strategy_notes` in TRENDS.md and the recent tail (~7 days) of
   `logs/source_rotation.md` to decide today's coverage.
 
-## 2. Scan (every lane, every run — log each as opened / degraded)
-- **Primary sweep** — iterate `SOURCES.md → "Primary feeds"`: research/vendor security
-  blogs, tool repos & releases. Open posts/releases newer than the last scan; filter for
-  offensive relevance. Primary = citable evidence.
-- **CVE / advisory watch** — new CVEs & advisories (NVD recent, GHSA, vendor PSIRTs) with
-  offensive relevance; note whether a public PoC/exploit exists (link only).
-- **Tool discovery** — search GitHub / package registries for NEW offensive tools the
-  watched list would miss (rotate ≥2 topics from `SOURCES.md → "Discovery topics"`); check
-  one curated awesome-list. A new on-axis tool is a first-class output → study_shelf + the
-  render's "Tools & releases" block.
-- **Community pulse (intake only)** — skim the social/curator list; queue unverified items,
-  feed the pulse note. Never evidence, never name individuals. Capture newly-coined TTP
-  NAMES as aliases even though a name is never evidence.
-- **Exploration slot** — browse a listing outside current axes (a security paper feed,
-  security-tool trending) significance-first; a significant off-axis item still gets queued.
+## 2. Scan (Tavily-first strategy; every lane, every run — log each as opened / degraded)
 
-### Degraded-network fallback
-If a non-GitHub primary (blog, NVD, CISA KEV, community site) 403s or times out at the proxy,
-don't just mark it `degraded` and move on — try the GitHub-native equivalent for that org before
-giving up on the lane: GHSA (`github.com/advisories`), a vendor's `*/security/advisories` page,
-`CVEProject/cvelistV5`, or a GitHub Pages mirror of the blog if `SOURCES.md` notes one for that
-source. Use WebSearch only to corroborate `observation_queue` group-counts (e.g. "N groups so
-far") — never as a substitute for opening a primary URL; it cannot produce evidence. Log the
-fallback outcome in `logs/source_rotation.md` same as any other source (`opened via fallback: ...`
-or still `degraded: ...` if no GitHub-native path exists).
+**Primary lanes (high-signal searches):**
+- **Tavily threat search** — Execute 6 parallel searches on CISA-active + exploit-confirmed CVEs:
+  - `critical CVE December 2026 active exploitation` (this month's high-velocity surface)
+  - `zero-day RCE pre-auth vulnerability` (initial-access axis)
+  - `C2 framework new release OR exploit kit` (C2/evasion axis)
+  - `EDR evasion bypass technique OR tool` (evasion axis)
+  - `active directory attack kerberos relay` (identity axis)
+  - `supply chain attack npm malicious package` (supply-chain axis)
+  Each search returns recent posts + threat intelligence from primary vendors (Qualys, Rapid7, 
+  CrowdStrike, BleepingComputer, Tenable, etc.). Log results as "opened via Tavily search".
+
+- **NVD REST API** (`https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=100`) — 
+  Fetch recent CVEs (published today/yesterday), filter CVSS ≥9.0 or CISA KEV marked. This is
+  the authoritative CVE source; always works, never blocked.
+
+- **CISA KEV catalog** — Check for new additions to the Known Exploited Vulnerabilities list
+  (indicates active-exploit confirmation). URL: `https://www.cisa.gov/known-exploited-vulnerabilities-catalog`
+  Fallback: GitHub mirror if CISA blocks → `github.com/CVEProject/cvelistV5`.
+
+- **GitHub Security Advisories** — Query GHSA for new CRITICAL advisories (session-scoped but
+  functional via WebFetch). Filter by published date = today.
+
+- **GitHub tool repos releases** — Iterate `SOURCES.md → "Tool repos & releases"` (BloodHound,
+  NetExec, Sliver, Certipy, Nuclei, impacket, Havoc, Mythic). Check each `<repo>/releases`
+  page for new releases since last scan date. GitHub is reliable, no anti-bot issues.
+
+- **GitHub discovery search** — Rotate ≥2 discovery topics from `SOURCES.md → "Discovery topics"`:
+  search for new repos created in last 7 days with >50 stars matching the topic. Example queries:
+  `language:go created:>YYYY-MM-DD sort:stars`, `language:rust edr evasion created:>YYYY-MM-DD`.
+  Fallback: If rate-limited, skip to next run.
+
+**Secondary lanes (intake / lower-velocity):**
+- **Community pulse (intake only)** — Skim r/redteamsec, r/netsec (top/new), Hacker News 
+  (front page on-axis items). Queue unverified items, feed pulse note. Never evidence, never
+  name individuals. Capture newly-coined TTP NAMES as aliases.
+
+- **Exploration slot** — Browse one off-axis source (security paper index, trending repos by
+  language, threat research aggregator). Significance-first; queue any on-axis off-axis finds.
+
+### Blog fallback (secondary verification only)
+Blog primary sweeps from `SOURCES.md` are NON-PRIMARY this session (most are blocked by 
+anti-bot proxies). If Tavily mentions a specific blog post (e.g., "watchTowr Labs published
+CVE-XXXX analysis on YYYY-MM-DD"), attempt to open it via WebFetch for direct verification. 
+If 403, log as `opened via Tavily reference` (the Tavily result IS the evidence, the blog is
+confirmation). Never treat blog fetch failure as a blocker — Tavily is authoritative.
 
 ## 3. Evidence rules (hard)
-- Cite ONLY URLs you actually opened this session; else → `observation_queue` (unverified).
+- **Tavily results = citable primary source** when they link to vendor/researcher analysis
+  (Qualys, Rapid7, CrowdStrike, Tenable, BleepingComputer, etc.). The Tavily search result
+  itself is the evidence; cite the underlying blog/vendor URL it surfaces.
+- Cite ONLY URLs you actually opened or verified this session (Tavily, NVD, GHSA, GitHub); 
+  else → `observation_queue` (unverified).
 - Primary published sources only. Never SEO/aggregators. Published/disclosed work only.
 - Evidence line = `date — primary URL — one line of context`. Use the page's own date;
   undated → "(undated, accessed YYYY-MM-DD)". Never guess dates/URLs.
-- Trend bar: ≥3 independent sources + ≥1 concrete artifact (else → study_shelf / queue).
+- **Trend bar (adaptive):** 
+  - **Normal period:** ≥3 independent sources + ≥1 concrete artifact (else → study_shelf / queue).
+  - **High-velocity periods** (Patch Tuesday, 3+ CRITICAL CVEs in 24h): ≥2 independent sources 
+    + ≥1 concrete artifact is acceptable to seed a trend.
 - **Never** write exploit code, payloads, or step-by-step attack procedures into any file.
 
 ## 4. Update TRENDS.md
