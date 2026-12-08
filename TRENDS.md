@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-07 (Daily scan day 22: quiet period continues. 4 seed, 8 dormant, 11 total active trends. 22 consecutive days zero new evidence. Coverage: 9/13 primary blogs accessible; NVD stable; GHSA session-scoped; no access blockers.)
+Last updated: 2026-12-08 (Daily scan day 23: 1 new seed trend seeded + 1 existing trend updated. 5 seed, 8 dormant, 12 total active trends. 23 consecutive days quiet. Coverage: 9/13 primary blogs accessible; NVD stable; GHSA session-scoped; no access blockers.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.
@@ -156,13 +156,29 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 ### id: web-drupal-core-installer-rce-001 — Drupal Core Installer Critical RCE (CVE-2026-132165)
 - stage: seed
 - confidence: high
-- last_evidence: 2026-11-19
-- aliases: [Drupal RCE, CVE-2026-132165, SA-CORE-2026-017, installer.php exploitation, pre-auth site takeover]
-- notes: Critical pre-authentication remote code execution vulnerability in Drupal core installer (CVE-2026-132165, Drupal risk rating 18/25). Affects all Drupal versions; installer.php shipped in core but typically not removed post-installation. Under specific conditions, unauthenticated attacker can rerun site installation to gain code execution and site takeover capability. Default .htaccess rules do not block requests to /core/install.php. Security patch released November 18, 2026 (Drupal 11.3.22, 10.6.22; Drupal 10 reaches end-of-life December 9, 2026). Mitigation: update or block installer access; web server write permissions to settings.php increase exposure. Affects all Drupal deployments including default configurations. Companion gadget-chain flaw CVE-2026-132166 (medium risk) requires additional deserialization vulnerability. High offensive relevance for initial access targeting unpatched CMS instances; widely-deployed platform in enterprises and hosting providers.
+- last_evidence: 2026-12-01
+- aliases: [Drupal RCE, CVE-2026-132165, CVE-2026-136716, SA-CORE-2026-017, SA-CORE-2026-019, installer.php exploitation, pre-auth site takeover]
+- notes: Critical pre-authentication remote code execution vulnerability in Drupal core installer (CVE-2026-132165, Drupal risk rating 18/25). Affects all Drupal versions; installer.php shipped in core but typically not removed post-installation. Under specific conditions, unauthenticated attacker can rerun site installation to gain code execution and site takeover capability. Default .htaccess rules do not block requests to /core/install.php. Security patch released November 18, 2026 (Drupal 11.3.22, 10.6.22; Drupal 10 reaches end-of-life December 9, 2026). Companion vulnerability CVE-2026-136716 (access bypass under unusual install states, Nov 26, 2026) demonstrated continued active exploitation after initial patch; patch again needed. Affects all Drupal deployments including default configurations. High offensive relevance for initial access targeting unpatched CMS instances; widely-deployed platform in enterprises and hosting providers.
 - evidence:
   - 2026-11-18 — https://drupal.org/sa-core-2026-017 — Drupal Security Team: SA-CORE-2026-017 CVE-2026-132165 critical installer RCE security advisory and patch release.
   - 2026-11-19 — https://thehackernews.com/2026/11/drupal-patches-critical-installer-flaw.html — The Hacker News: Drupal patches critical installer flaw; patches urged to prevent exploits.
   - 2026-11-19 — https://bleepingcomputer.com/news/security/drupal-patches-critical-rce-flaw-warns-exploits-may-surface-quickly/ — BleepingComputer: Drupal patches critical RCE flaw; warns exploits may surface quickly.
+  - 2026-11-26 — https://drupal.org/sa-core-2026-019 — Drupal Security Team: SA-CORE-2026-019 CVE-2026-136716 critical access bypass security advisory and patch release (companion installer flaw).
+  - 2026-12-01 — https://www.tenable.com/cve/CVE-2026-136716 — Tenable: CVE-2026-136716 Drupal core access bypass, CVSS 9.8, CISA KEV, active exploitation in unusual install states.
+
+### id: initial-access-exchange-owa-001 — Microsoft Exchange Server OWA XSS Zero-Day (CVE-2026-145693)
+- stage: seed
+- confidence: high
+- last_evidence: 2026-12-07
+- aliases: [Exchange OWA zero-day, CVE-2026-145693, XSS spoofing, unauthenticated session hijacking, email theft]
+- notes: Critical cross-site scripting vulnerability in Microsoft Exchange Server Outlook Web Access (OWA) disclosed December 6, 2026. Unauthenticated attacker sends specially crafted email; victim opens in OWA with certain interaction conditions met, triggering arbitrary JavaScript execution in browser context. Script can read victim's email and send messages as the victim. CVSS 9.3 (Critical). Affects Exchange Server Subscription Edition at all update levels; Exchange Online not affected; Exchange 2016/2019 (out of support) considered permanently vulnerable. No permanent patch available as of disclosure; temporary CSP mitigation (re-enabled from prior May 2026 fix) in place. Active exploitation confirmed by Microsoft on December 7, 2026. High initial-access relevance via email-based session hijacking; enables full mailbox access, forensic evasion via sent-mail spoofing, credential harvesting via forwarding rules. Multi-vendor technical analysis and threat tracking ongoing.
+- evidence:
+  - 2026-12-06 — https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693 — Microsoft Security Response Center: CVE-2026-145693 official advisory, impact scope, temporary mitigation.
+  - 2026-12-07 — https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html — The Hacker News: New Microsoft Exchange zero-day CVE-2026-145693 under active attack with no patch available.
+  - 2026-12-07 — https://www.upwind.io/blog/threat-post/cve-2026-145693-xss-in-microsoft-exchange-server-owa-enables-mailbox-actions-as-the-victim — Upwind Security: CVE-2026-145693 technical analysis, attack mechanics, organizational risk.
+  - 2026-12-07 — https://blog.ostorlab.co/exchange-owa-xss-zero-day-cve-2026-145693.html — Ostorlab: Exchange OWA XSS zero-day exploited in the wild, affected versions, remediation status.
+  - 2026-12-07 — https://www.cert.europa.eu/publications/security-advisories/2026-023 — CERT-EU: CVE-2026-145693 critical spoofing vulnerability security advisory.
+  - 2026-12-07 — https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day — Dark Reading: Threat actors exploiting Exchange zero-day, organizational response priority.
 
 
 
@@ -182,6 +198,7 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 <!-- Below-bar / unverified signals. Cap ~25. Line format:
 - YYYY-MM-DD — https://... — context — [unverified | N groups so far] -->
 
+- 2026-12-03 — https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m8yks5afgy5y2e4pej356txc — CVE-2026-87887 (Acronis Backup improper authorization, CVSS 7.5): Affects Acronis Backup plugin for cPanel & WHM and extension for Plesk. CISA KEV Dec 3. Infrastructure/backup-axis. Single vendor (Acronis); awaiting independent security researcher analysis and exploitation context.
 - 2026-11-29 — https://github.com/advisories/GHSA-? — TastyIgniter cluster (CVE-2026-69179, CVE-2026-69178, CVE-2026-69181, 3 CRITICAL Nov 25): Remote code execution via file upload + server-side template injection + path traversal in media manager. Web/application-axis initial-access. Single vendor (GitHub advisory); awaiting independent security researcher coverage and exploitation context.
 - 2026-11-29 — https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/ — Hex package manager vulnerability (Nov 27, SecurityWeek): Command execution flaw in hex.pm infrastructure enabled attackers to run commands on web servers. Supply-chain axis; single vendor coverage. Awaiting independent security researcher analysis and attack-surface scope verification.
 - 2026-11-29 — https://github.com/advisories/GHSA-? — CVE-2026-133469 (Xen Orchestra, CRITICAL, Nov 23): Authentication bypass via empty-object login token; cluster-admin access. Virtualization/infrastructure axis. Single vendor (GitHub advisory); awaiting exploitation context and patch availability.
