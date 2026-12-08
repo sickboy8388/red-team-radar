@@ -4,17 +4,17 @@ Autonomous tracker of the offensive-security frontier — tools, releases, techn
 
 ![trends](https://img.shields.io/badge/trends-12-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-31-6c757d?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-41-6c757d?style=flat-square)
 ![updated](https://img.shields.io/badge/updated-2026--12--08-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-08)
+## Since last scan (2026-12-08 / high-activity period)
 
-- **New seed trend:** [Microsoft Exchange Server OWA XSS zero-day (CVE-2026-145693)](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693) — CVSS 9.3, unauthenticated session hijacking, active exploitation, no permanent patch. 10+ independent vendors documenting active campaigns.
-- **Existing trend updated:** [Drupal Core RCE](TRENDS.md#id-web-drupal-core-installer-rce-001--drupal-core-installer-critical-rce-cve-2026-132165) — Companion CVE-2026-136716 (access bypass under unusual install states, CVSS 9.8, CISA KEV) added as evidence.
-- **Queued:** [Acronis Backup improper authorization (CVE-2026-87887)](https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m8yks5afgy5y2e4pej356txc) — CVSS 7.5; CISA KEV Dec 3; single vendor, awaiting secondary analysis.
-- **Weekly archival watch activated** — 4 dormant trends (N-able, Citrix, FortiMail, Kerberos relay) trending toward 45-day archival ~Dec 10–12 if no new evidence surfaces.
+- **Active trends (2 seed):** [Microsoft Exchange Server OWA XSS zero-day (CVE-2026-145693)](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693) — CVSS 9.3, unauthenticated session hijacking, active exploitation, no permanent patch. 10+ independent vendors documenting campaigns. [Drupal Core RCE companion](TRENDS.md#id-web-drupal-core-installer-rce-001--drupal-core-installer-critical-rce-cve-2026-132165) — CVE-2026-136716 (access bypass, CVSS 9.8, CISA KEV, active exploitation).
+- **High-activity CVE cluster:** 6 CRITICAL vulnerabilities with active exploitation identified in single Tavily scan: Azure APIM (9.8), Ping PingIDM (9.9/9.3), NGINX Plus (9.2), Fortinet FortiCloud, WordPress WP Rocket, UnrealIRCd. All routed to observation queue (41 items) pending independent researcher corroboration. Activity level escalated; trend-bar adjusted to ≥2 independent sources for seed promotion.
+- **Infrastructure degradation notes:** NVD API returns historical data (1988-1990); GitHub API scoped (session-bound); Tavily + secondary threat feeds now primary CVE discovery lane.
+- **Quiet period baseline broken:** 23+ consecutive days with no new trend evidence; high-velocity cluster detected Dec 4-8 on identity/cloud/web axes.
 
 ---
 
