@@ -78,15 +78,33 @@ confirmation). Never treat blog fetch failure as a blocker — Tavily is authori
     + ≥1 concrete artifact is acceptable to seed a trend.
 - **Never** write exploit code, payloads, or step-by-step attack procedures into any file.
 
-## 4. Update TRENDS.md
+## 4. Update TRENDS.md (with high-activity detection)
+- **Activity level detection:** Count findings added this run:
+  - **High activity:** ≥10 new queue items OR ≥5 new tool repos OR ≥3 CRITICAL CVEs with 10+ independent sources
+  - **Normal:** 3–8 queue items, steady evidence on existing trends
+  - **Quiet:** <3 queue items, zero new findings
+  
+  On high-activity days, adjust promotions:
+  - Lower trend-bar from ≥3 independent sources to ≥2 for seed promotion
+  - Promote ≥2-independent-source items even if not fully multi-org
+  - Age threshold for queue drops from 25 days to 14 days (aggressive burndown)
+
 - ROUTE every captured primary: (a) on an existing trend's axis → append as evidence
-  (max 10, update `last_evidence`); (b) ≥3 independent groups on one untracked sub-theme →
-  promote to a `seed` trend; (c) else → `observation_queue`.
+  (max 10, update `last_evidence`); (b) ≥3 independent groups (or ≥2 on high-activity) on one
+  untracked sub-theme → promote to a `seed` trend; (c) else → `observation_queue`.
 - Stage moves: at most ONE stage up per trend per day, on new independent evidence.
   21+ days quiet → `dormant`.
 - `observation_queue` maintenance every run: add weak signals, promote those clearing the
-  bar, burn down to ~25 (resolve oldest with a one-line reason; never silently delete).
-- Append one dated line to `logs/source_rotation.md`. Update "Last updated" in TRENDS.md.
+  bar (adjusted for activity level), burn down to ~25 (or ~35 on high-activity).
+- Append **detailed** line to `logs/source_rotation.md` including:
+  - Which Tavily searches returned results
+  - Whether NVD/GHSA/CISA KEV produced new items
+  - Activity level (quiet/normal/high)
+  - Any trend changes
+  
+  Example: `2026-12-08 — Tavily (CVE critical + EDR evasion hits) + NVD (9 CRITICAL) + CISA KEV +3 items + GHSA 0 hits — HIGH activity — +1 seed trend, +1 evidence, +1 queue item`
+
+- Update "Last updated" in TRENDS.md.
 - Regenerate `README.md` from the ledger in the SAME commit (`render-dashboard` skill).
 - Regenerate `SUMMARY.md` in the SAME commit. Format (match `Neetx/ai-research-radar`):
   ```

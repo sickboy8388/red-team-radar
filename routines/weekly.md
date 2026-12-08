@@ -7,14 +7,19 @@ Compute the ISO week as YYYY-Wnn (`date +%G-W%V`).
 Read `TRENDS.md`, the daily reports of the past 7 days in `reports/`, `logs/calibration.md`
 (recent tail), and the previous weekly report if present.
 
-## 2. Recalibrate every trend
+## 2. Recalibrate every trend (high-activity aware)
+
+**High-activity week detection:** Review daily reports from past 7 days:
+- **High velocity:** ≥10 new queue items added OR ≥5 new tool repos OR ≥3 CRITICAL CVEs with 10+ independent sources
+- On high-velocity weeks: lower promotion threshold from ≥3 to ≥2 independent sources for emerging-stage
+
 Judge each trend's velocity over the last 2–3 weeks (count of new independent evidence,
 breadth of orgs, presence in tools/CVEs).
-- **Promote** (seed → emerging → accelerating → mainstreaming) only on sustained multi-org
-  evidence; one stage max per week; justify in `notes`.
+- **Promote** (seed → emerging → accelerating → mainstreaming) on sustained multi-org evidence
+  (or ≥2-org on high-velocity weeks); one stage max per week; justify in `notes`.
 - **Demote** honestly when evidence thinned.
 - **Dormancy**: 21+ days without evidence → `dormant`; 45+ days → archive with a one-line
-  post-mortem.
+  post-mortem. **Verify via source_rotation.md that this is real dormancy, not a coverage bug.**
 - **Merge** overlapping trends (keep older id, union aliases, keep 10 strongest evidence).
 - **Confidence**: raise to `high` when ≥2 independent authoritative primary sources corroborate
   on concrete artifacts, OR after sustained multi-week confirmation; lower when evidence thins.
