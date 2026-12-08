@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-08 (Daily scan day 23: 1 new seed trend seeded + 1 existing trend updated. 5 seed, 8 dormant, 12 total active trends. 23 consecutive days quiet. Coverage: 9/13 primary blogs accessible; NVD stable; GHSA session-scoped; no access blockers.)
+Last updated: 2026-12-08 (Daily scan day 24: 1 new seed trend (Exchange OWA) + 1 existing trend updated (Drupal) + 4 observation queue items added (Ping Identity, Azure APIM, Versity Gateway, OpenBao). 5 seed, 8 dormant, 12 total active trends. 23+ consecutive days quiet baseline maintained. Coverage: 11/13 primary sources opened or degraded; NVD/CISA KEV/GHSA all accessible; Tavily degraded (empty result); no access blockers.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.
@@ -198,6 +198,10 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 <!-- Below-bar / unverified signals. Cap ~25. Line format:
 - YYYY-MM-DD — https://... — context — [unverified | N groups so far] -->
 
+- 2026-12-07 — https://github.com/advisories — CVE-2026-104088 (OpenBao, GHSA Dec 7, CRITICAL): Internal operation dispatching leads to token creation. Identity/secrets axis. Single vendor (OpenBao); awaiting exploitation context and secondary researcher coverage.
+- 2026-12-07 — https://github.com/advisories — CVE-2026-64854 (Versity Gateway, GHSA Dec 7, CRITICAL): Pre-auth LDAP filter injection enabling blind extraction of user secret keys. Initial-access/auth-bypass axis. Single vendor (Versity); awaiting PoC availability and deployment impact assessment.
+- 2026-12-04 — https://www.cisa.gov/known-exploited-vulnerabilities-catalog — CVE-2026-139934 (Azure APIM, CISA KEV Dec 4, CRITICAL): Incorrect authorization lets unauthenticated attackers perform unauthorized administrative operations including secrets management. Cloud/identity axis. Single vendor (Microsoft); awaiting exploitation status and customer impact reporting.
+- 2026-12-04 — https://www.cisa.gov/known-exploited-vulnerabilities-catalog — CVE-2026-80326 & CVE-2026-80325 (Ping Identity PingIDM, CISA KEV Dec 4, CRITICAL): Permission-preservation flaw + incorrect permission assignment enabling privilege escalation and arbitrary script execution. Identity/auth axis. Single vendor (Ping); awaiting independent security researcher analysis and active exploitation confirmation.
 - 2026-12-03 — https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m8yks5afgy5y2e4pej356txc — CVE-2026-87887 (Acronis Backup improper authorization, CVSS 7.5): Affects Acronis Backup plugin for cPanel & WHM and extension for Plesk. CISA KEV Dec 3. Infrastructure/backup-axis. Single vendor (Acronis); awaiting independent security researcher analysis and exploitation context.
 - 2026-11-29 — https://github.com/advisories/GHSA-? — TastyIgniter cluster (CVE-2026-69179, CVE-2026-69178, CVE-2026-69181, 3 CRITICAL Nov 25): Remote code execution via file upload + server-side template injection + path traversal in media manager. Web/application-axis initial-access. Single vendor (GitHub advisory); awaiting independent security researcher coverage and exploitation context.
 - 2026-11-29 — https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/ — Hex package manager vulnerability (Nov 27, SecurityWeek): Command execution flaw in hex.pm infrastructure enabled attackers to run commands on web servers. Supply-chain axis; single vendor coverage. Awaiting independent security researcher analysis and attack-surface scope verification.
