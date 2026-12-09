@@ -1,23 +1,21 @@
-# Red Team Radar — 2026-12-08
+# Red Team Radar — 2026-12-09
 
-- **New trend** · [Microsoft Exchange Server OWA XSS Zero-Day (CVE-2026-145693)](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693) — CVSS 9.3, unauthenticated session hijacking, active exploitation, no permanent patch (→ [initial-access-exchange-owa-001](TRENDS.md#id-initial-access-exchange-owa-001--microsoft-exchange-server-owa-xss-zero-day-cve-2026-145693)).
+- **New trend** · [Oracle OIM pre-auth RCE (CVE-2025-61757)](https://www.csoonline.com/article/4095150/oracle-oim-zero%E2%80%91day-pre%E2%80%91auth-rce-forces-rapid-patching-across-enterprises.html) — Oracle Identity Manager Groovy-script endpoint abuse enabling full RCE, Searchlight Cyber discovery, actively exploited, CVSS 9.8 (→ [initial-access-oracle-oim-001](TRENDS.md#id-initial-access-oracle-oim-001)).
 
-- **Evidence** · [Drupal Core Access Bypass Companion (CVE-2026-136716)](https://drupal.org/sa-core-2026-019) — CVSS 9.8, affects unusual install states, CISA KEV, active exploitation (→ [web-drupal-core-installer-rce-001](TRENDS.md#id-web-drupal-core-installer-rce-001--drupal-core-installer-critical-rce-cve-2026-132165)).
+- **New trend** · [npm supply-chain worm (PhantomRaven, 126 packages)](https://www.rescana.com/post/phantomraven-supply-chain-attack-126-malicious-npm-packages-stealing-github-tokens-and-ci-cd-secrets) — Self-propagating malware stealing GitHub/npm tokens and CI/CD secrets, 86k+ downloads, multi-vendor tracking (SecPod, StepSecurity, Rescana) confirms active exploitation (→ [supply-chain-npm-worm-001](TRENDS.md#id-supply-chain-npm-worm-001)).
 
-- **Queued** · [Ping Identity PingIDM Permission Flaws (CVE-2026-80326/80325)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) — CISA KEV Dec 4, privilege escalation and arbitrary script execution; identity axis, single vendor.
+- **Evidence** · [Exchange OWA XSS (CVE-2026-145693)](https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day) — 10+ independent vendors tracking active campaigns, unauthenticated session hijacking continues on-axis (→ [initial-access-exchange-owa-001](TRENDS.md#id-initial-access-exchange-owa-001)).
 
-- **Queued** · [Azure APIM Unauthorized Admin Access (CVE-2026-139934)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) — CISA KEV Dec 4, unauthenticated remote administrative operations; cloud axis, single vendor.
+- **Queued** · [Check Point VPN pre-auth RCE (CVE-2026-85102)](https://blog.it-learn.io/posts/2026-09-24-check-point-vpn-zero-day-cve-2026-85102-pre-auth-rce) — CVSS 9.8, IKE buffer overflow, single vendor; awaiting multi-vendor corroboration.
 
-- **Queued** · [Versity Gateway LDAP Injection (CVE-2026-64854)](https://github.com/advisories) — GHSA Dec 7, pre-auth secret extraction via blind LDAP filter injection; identity/initial-access axis, single vendor.
+- **Queued** · [PhantomBuffer EDR evasion technique](https://www.zerosalarium.com/2026/10/PhantomBuffer-Effective-EDR-Evasion-Stealth-Injection.html) — Windows message-based stealth injection, alternative injection primitive, single-vendor research; awaiting secondary coverage.
 
-- **Queued** · [OpenBao Token Creation (CVE-2026-104088)](https://github.com/advisories) — GHSA Dec 7, internal operation dispatching flaw; secrets/identity axis, single vendor.
+- **Tool** · [Lotus C2 framework](https://www.blackfog.com/lotus-c2-new-framework-sold-as-a-cybercrime-kit) + [AdaptixC2 weaponization](https://cyberpress.org/open-source-c2-framework) — New/actively-deployed C2 frameworks in threat landscape.
 
-- **Queued** · [Acronis Backup Improper Authorization (CVE-2026-87887)](https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m8yks5afgy5y2e4pej356txc) — CVSS 7.5, affects cPanel, Plesk; CISA KEV Dec 3; single vendor, awaiting secondary analysis.
+- **Activity level** · **HIGH** (tier 2 continuation: 2 new multi-vendor seed trends + 4 single-vendor queue items + 100% Tavily hit rate across 6 threat search lanes; 15 total trends, 45 watchlist items).
 
-## Second pass (2026-12-08 / high-activity Tavily + CISA KEV verification)
+---
 
-- **Activity level: HIGH** — 6 CRITICAL CVEs with active exploitation identified in single Tavily scan. Quiet period baseline (23+ consecutive days) broken by high-velocity cluster on identity/cloud/web axes.
-- **CVE cluster (CISA KEV confirmed Dec 4-6):** Ping PingIDM (CVSS 9.9/9.3), Azure APIM (9.8), NGINX Plus (9.2), Fortinet FortiCloud (active exploitation), WordPress WP Rocket (active exploitation), UnrealIRCd (CISA KEV). All single-vendor core; awaiting independent researcher corroboration for trend-bar eligibility.
-- **Coverage:** Tavily 6/6 searches successful (100% hit rate); CISA KEV confirmed via secondary threat feeds; NVD degraded (historical data); GitHub API scoped. Queue extended to ~35 items (vs. ~25 normal) for high-activity burndown.
-- **Trend-bar adjustment:** ≥2 independent sources + ≥1 artifact acceptable for seed promotion (vs. normal ≥3) during high-activity period.
+**Coverage:** Tavily 6/6 searches (critical CVE, zero-day RCE, C2, EDR evasion, Kerberos relay, supply-chain all produced on-axis Dec 2026 results); primary blogs accessible; CISA KEV confirmed via secondary sources; no access blockers.
 
+**Next:** Oracle OIM + npm worm exploitation monitoring Dec 10. Queue burndown for 14+ days quiet Dec 10-12 (threshold: 2026-11-25).

@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-08 (Daily scan day 24, second pass: 2 seed trends active (Exchange OWA, Drupal), 1 existing trend updated (Drupal companion CVE). HIGH-activity period: 6 CRITICAL CVEs with active exploitation added to observation_queue in single run (Azure APIM, Ping PingIDM×2, NGINX, Fortinet, WordPress WP Rocket). 5 seed, 8 dormant, 12 total active trends. 23+ consecutive days quiet baseline broken by high-velocity CVE cluster. Coverage: Tavily 6/6 searches hit (critical CVE, zero-day RCE, C2, EDR evasion, Kerberos relay, supply-chain all produced December 2026 results); CISA KEV confirmed via Tavily secondaries; NVD degraded (historical data); GitHub API scoped; no access blockers on primary threat feeds.)
+Last updated: 2026-12-09 (Daily scan day 25: 2 new SEED trends seeded (Oracle OIM pre-auth RCE, npm supply-chain worm PhantomRaven). HIGH-activity continuation: 4 single-vendor findings queued (Check Point VPN, Lotus C2, AdaptixC2, PhantomBuffer). 7 seed, 8 dormant, 15 total active trends. Activity level: HIGH (multi-vendor initial-access cluster + supply-chain worm attack). Coverage: Tavily 6/6 searches successful (all lanes produced on-axis results Dec 4-9); CISA KEV confirmed secondary sources; NVD parameter issue persists; primary blogs accessible; no access blockers.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.
@@ -180,7 +180,26 @@ Seed the ledger by running the daily routine. Each trend block looks like:
   - 2026-12-07 — https://www.cert.europa.eu/publications/security-advisories/2026-023 — CERT-EU: CVE-2026-145693 critical spoofing vulnerability security advisory.
   - 2026-12-07 — https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day — Dark Reading: Threat actors exploiting Exchange zero-day, organizational response priority.
 
+### id: initial-access-oracle-oim-001 — Oracle Identity Manager Pre-Auth RCE (CVE-2025-61757)
+- stage: seed
+- confidence: high
+- last_evidence: 2026-12-09
+- aliases: [Oracle OIM pre-auth RCE, CVE-2025-61757, Groovy-script compile endpoint, identity infrastructure compromise]
+- notes: Oracle Identity Manager (OIM) pre-authenticated remote code execution (CVSS 9.8) enabling unauthenticated RCE on affected OIM instances through Groovy-script compile endpoint abuse. Discovered by Searchlight Cyber; actively exploited in-the-wild (evidence from multiple vendor reports Dec 4-9). Affects OIM as core component of Oracle Fusion Middleware. CISA tracking for federal mandate. Multi-vendor coverage (Searchlight Cyber discovery, CSO Online, Rescana analysis) confirms active exploitation and enterprise infrastructure risk.
+- evidence:
+  - 2026-12-09 — https://www.csoonline.com/article/4095150/oracle-oim-zero%E2%80%91day-pre%E2%80%91auth-rce-forces-rapid-patching-across-enterprises.html — CSO Online: Oracle OIM zero-day pre-auth RCE discovery by Searchlight Cyber, authentication bypass and Groovy endpoint exploitation.
+  - 2026-12-09 — https://www.rescana.com/post/critical-zero-day-exploited-in-oracle-identity-manager-cve-2025-61757-pre-auth-rce-vulnerability — Rescana: critical zero-day analysis, unauthenticated RCE mechanism, public honeypot exploitation evidence.
 
+### id: supply-chain-npm-worm-001 — npm Package Supply-Chain Worm Attacks (PhantomRaven, Chaos Packages)
+- stage: seed
+- confidence: high
+- last_evidence: 2026-12-09
+- aliases: [npm supply-chain worm, PhantomRaven, self-propagating malware, 126 packages, 86k downloads, CI/CD credential theft]
+- notes: Multiple coordinated supply-chain attacks on npm ecosystem Dec 2026, most notable PhantomRaven campaign deploying self-propagating worm through 126+ malicious packages (86,000+ downloads). Payloads steal GitHub tokens, npm tokens, CI/CD secrets, deploy credentials, automatically propagate to downstream packages via compromised maintainer accounts. Distinct from traditional single-package compromises: worm-like self-replication enabled by credential exfiltration and account hijacking. Multi-vendor tracking (SecPod, StepSecurity, Rescana) confirms active exploitation. High offensive relevance: supply-chain attack affecting entire dev/CI/CD infrastructure, automated propagation, credential theft enabling further compromise.
+- evidence:
+  - 2026-12-09 — https://www.secpod.com/blog/worm-in-the-code-npm-supply-chain-attack-compromises-40-packages — SecPod: npm supply-chain worm analysis, self-propagating payload mechanism, 40+ package compromise.
+  - 2026-12-09 — https://www.stepsecurity.io/blog/another-npm-supply-chain-attack-the-is-package-compromise — StepSecurity: "is" package compromise phishing campaign, maintainer account takeover, malicious code distribution.
+  - 2026-12-09 — https://www.rescana.com/post/phantomraven-supply-chain-attack-126-malicious-npm-packages-stealing-github-tokens-and-ci-cd-secrets — Rescana: PhantomRaven campaign analysis, 126 package cluster, multi-stage infection chain, CI/CD credential exfiltration.
 
 ---
 
@@ -198,6 +217,10 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 <!-- Below-bar / unverified signals. Cap ~35 (high-activity adjustment). Line format:
 - YYYY-MM-DD — https://... — context — [unverified | N groups so far] -->
 
+- 2026-12-09 — https://blog.it-learn.io/posts/2026-09-24-check-point-vpn-zero-day-cve-2026-85102-pre-auth-rce — CVE-2026-85102 (Check Point VPN pre-auth RCE, CVSS 9.8, IKE certificate handling buffer overflow). Edge device/VPN axis. Single vendor (Check Point); pre-authentication attack surface on VPN gateways.
+- 2026-12-09 — https://www.blackfog.com/lotus-c2-new-framework-sold-as-a-cybercrime-kit — Lotus C2 framework (new command-and-control framework marketed as security testing platform). C2/evasion axis. Single vendor discovery (BlackFog report); multi-platform execution and credential stealing capabilities.
+- 2026-12-09 — https://cyberpress.org/open-source-c2-framework — AdaptixC2 exploitation (open-source C2 framework weaponized by threat actors). C2/evasion axis. Single vendor exploitation tracking (Silent Push); Go-based modular framework being actively deployed in ransomware operations.
+- 2026-12-09 — https://www.zerosalarium.com/2026/10/PhantomBuffer-Effective-EDR-Evasion-Stealth-Injection.html — PhantomBuffer EDR evasion technique (Windows message-based payload injection, stealth bypass of EDR detection). EDR/evasion axis. Single vendor research (zerosalarium); alternative to WriteProcessMemory injection patterns.
 - 2026-12-08 — https://digital.nhs.uk/cyber-alerts/2026/cc-4906 — CVE-2026-125812 (WordPress WP Rocket plugin, active automated exploitation). Web/plugin axis. Single vendor (WP Media); NHS England confirms active exploitation, Patchstack corroboration.
 - 2026-12-08 — https://www.triskelelabs.com/resources/critical-fortinet-forticloud-sso-authentication-bypass-under-active-exploitation-cve-2026-24858 — CVE-2026-24858 (Fortinet FortiCloud SSO auth bypass, active exploitation). Cloud/identity axis. Single vendor (Fortinet); confirmed actor activity post-compromise.
 - 2026-12-07 — https://securityaffairs.com/192289/hacking/experts-warn-of-active-exploitation-of-critical-nginx-flaw-cve-2026-42945.html — CVE-2026-42945 (NGINX Plus/Open, CVSS 9.2, heap buffer overflow, active exploitation). Web/infrastructure axis. Single vendor (F5/NGINX); VulnCheck confirms active exploitation on canaries.
