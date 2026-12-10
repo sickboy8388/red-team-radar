@@ -3,25 +3,25 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-10
 
 ![trends](https://img.shields.io/badge/trends-15-3266ad?style=flat-square)
 ![seed](https://img.shields.io/badge/seed-6-9c27b0?style=flat-square)
 ![emerging](https://img.shields.io/badge/emerging-1-ff9800?style=flat-square)
 ![watchlist](https://img.shields.io/badge/watchlist-45-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--09-2f9e44?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--10-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-09 / high-activity tier day 2)
+## Since last scan (2026-12-10 / normal activity continuation)
 
-- **Oracle Identity Manager pre-auth RCE (CVE-2025-61757)** — [CSO Online](https://www.csoonline.com/article/4095150/oracle-oim-zero%E2%80%91day-pre%E2%80%91auth-rce-forces-rapid-patching-across-enterprises.html) discovery by Searchlight Cyber: pre-authenticated remote code execution via Groovy-script compile endpoint. CVSS 9.8, actively exploited. Multi-vendor coverage confirms high-impact identity infrastructure compromise. Seeded `initial-access-oracle-oim-001`.
+- **Exchange OWA XSS zero-day active exploitation** — [MSRC CVE-2026-145693](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693): Unauthenticated session hijacking and email theft in Outlook Web Access. Temporarily mitigated via CSP; permanent patch pending. Multi-vendor technical coverage (Upwind, Ostorlab, Dark Reading, CERT-EU). Already seeded; active threat continues.
 
-- **npm supply-chain worm (PhantomRaven)** — [Rescana](https://www.rescana.com/post/phantomraven-supply-chain-attack-126-malicious-npm-packages-stealing-github-tokens-and-ci-cd-secrets) analysis: 126+ malicious npm packages (86k+ downloads) with self-propagating worm payload stealing GitHub tokens, npm tokens, CI/CD secrets. Multi-vendor tracking (SecPod, StepSecurity) confirms active exploitation. Seeded `supply-chain-npm-worm-001`.
+- **CISA KEV additions (2026-12-09)** — 6 new entries: CVE-2026-131530 (Cisco SEG), CVE-2026-144435 (F5 AI Guardrails), CVE-2026-145717 (F5 BIG-IP APM), CVE-2026-142748 (Microsoft .NET), CVE-2026-23871 (WhatsApp), CVE-2026-52910 (Linux Kernel). Most unverified due to indexing lag; Exchange OWA already tracked; others queued for independent corroboration.
 
-- **Continuing HIGH-activity CVE cluster** — Tavily threat search (6/6 successful): critical CVE, zero-day RCE, C2 framework, EDR evasion, Kerberos relay, supply-chain all produced on-axis December 2026 results. 4 single-vendor queue items added (Check Point VPN pre-auth RCE, Lotus C2 framework, AdaptixC2 weaponization, PhantomBuffer EDR evasion).
+- **npm supply-chain worm (PhantomRaven) continuation** — [Rescana analysis](https://www.rescana.com/post/phantomraven-supply-chain-attack-126-malicious-npm-packages-stealing-github-tokens-and-ci-cd-secrets): 126+ malicious packages, 86k+ downloads, self-propagating credential stealer. Already seeded; no new variants identified this run.
 
-- **Coverage status** — Tavily primary CVE discovery lane at 100% hit rate. CISA KEV confirmed via secondary sources. NVD API parameter issue persists (historical data only). Primary blogs accessible. No access blockers on threat intelligence feeds.
+- **Coverage status** — WebSearch 6/6 primary threat lanes successful. CISA KEV scanned; GHSA, NVD (degraded), primary blogs all reachable. No new multi-vendor trend-bar findings. Activity: NORMAL.
 
 ---
 
@@ -79,5 +79,5 @@ Unverified or single-vendor signals awaiting independent corroboration: [observa
 
 ---
 
-**Navigation:** [TRENDS.md](TRENDS.md) · [Daily reports](reports/) · [Latest daily report](reports/2026-12-09.md) · [Weekly reports](reports/weekly/)  
+**Navigation:** [TRENDS.md](TRENDS.md) · [Daily reports](reports/) · [Latest daily report](reports/2026-12-10.md) · [Weekly reports](reports/weekly/)  
 **Coverage:** [Source registry](SOURCES.md) · [Activity log](logs/source_rotation.md) · [Calibration log](logs/calibration.md)

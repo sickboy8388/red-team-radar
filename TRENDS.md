@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-09 (Daily scan day 25: 2 new SEED trends seeded (Oracle OIM pre-auth RCE, npm supply-chain worm PhantomRaven). HIGH-activity continuation: 4 single-vendor findings queued (Check Point VPN, Lotus C2, AdaptixC2, PhantomBuffer). 7 seed, 8 dormant, 15 total active trends. Activity level: HIGH (multi-vendor initial-access cluster + supply-chain worm attack). Coverage: Tavily 6/6 searches successful (all lanes produced on-axis results Dec 4-9); CISA KEV confirmed secondary sources; NVD parameter issue persists; primary blogs accessible; no access blockers.)
+Last updated: 2026-12-10 (Daily scan day 26: NORMAL activity. 6 new CISA KEV entries (CVE-2026-131530, 144435, 145717, 142748, 23871; CVE-2026-52910 published June, not new). CVE-2026-145693 (Exchange OWA XSS) confirmed active exploitation. Most new KEV items unverified (indexing lag). 7 seed, 8 dormant, 15 total active trends unchanged. Activity level: NORMAL (single-vendor KEV additions; Exchange OWA escalation already tracked). Coverage: WebSearch 6 primary threat lanes + CISA KEV + NVD (pagination issue) + GHSA + tool repos + discovery topics scanned; Tavily-equivalent searches functional; no new trend-bar items identified.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.
