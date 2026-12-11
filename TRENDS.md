@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-10 (Daily scan day 26: NORMAL activity. 6 new CISA KEV entries (CVE-2026-131530, 144435, 145717, 142748, 23871; CVE-2026-52910 published June, not new). CVE-2026-145693 (Exchange OWA XSS) confirmed active exploitation. Most new KEV items unverified (indexing lag). 7 seed, 8 dormant, 15 total active trends unchanged. Activity level: NORMAL (single-vendor KEV additions; Exchange OWA escalation already tracked). Coverage: WebSearch 6 primary threat lanes + CISA KEV + NVD (pagination issue) + GHSA + tool repos + discovery topics scanned; Tavily-equivalent searches functional; no new trend-bar items identified.)
+Last updated: 2026-12-11 (Daily scan day 27: QUIET activity. 1 new seed trend seeded (CVE-2026-136858 JetBrains TeamCity CI/CD agent authentication bypass, CVSS 9.1, multiple exploitation reports Dec 2-3, 5+ independent sources). No new CISA KEV entries this run; prior entries (Dec 3-4) remain mostly unverified. No new tool releases. All dormant/quiet trends unchanged. Activity level: QUIET (single high-confidence finding; no high-velocity cluster). 8 seed, 8 dormant, 16 total active trends. Coverage: WebSearch 6 primary threat lanes executed + verification searches on critical CVEs + tool release checks + CISA KEV monitoring. Tavily-equivalent searches functional. 1 new seed trend promoted from multiple independent vendor exploitation reports.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.
@@ -179,6 +179,19 @@ Seed the ledger by running the daily routine. Each trend block looks like:
   - 2026-12-07 — https://blog.ostorlab.co/exchange-owa-xss-zero-day-cve-2026-145693.html — Ostorlab: Exchange OWA XSS zero-day exploited in the wild, affected versions, remediation status.
   - 2026-12-07 — https://www.cert.europa.eu/publications/security-advisories/2026-023 — CERT-EU: CVE-2026-145693 critical spoofing vulnerability security advisory.
   - 2026-12-07 — https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day — Dark Reading: Threat actors exploiting Exchange zero-day, organizational response priority.
+
+### id: ci-cd-jetbrains-teamcity-auth-bypass-001 — JetBrains TeamCity Agent Authentication Bypass (CVE-2026-136858)
+- stage: seed
+- confidence: high
+- last_evidence: 2026-12-03
+- aliases: [CVE-2026-136858, TeamCity agent hijacking, build agent impersonation, CI/CD compromise, unauthenticated agent registration]
+- notes: Critical authentication bypass vulnerability in JetBrains TeamCity enabling unauthenticated attackers to impersonate already-authorized build agents via the agent registration process. CVSS 9.1 (Critical). Disclosed December 2-3, 2026. Affects all self-hosted TeamCity versions; TeamCity Cloud instances not affected. Attack vector: HTTP/HTTPS network access to TeamCity server + crafted agent registration request → agent hijacking. Compromised agents enable credential theft (build artifacts, stored secrets, CI/CD pipeline credentials), arbitrary code execution in build contexts, supply-chain attack via artifact modification, lateral movement to build infrastructure. Patches available (2026.1.7, 2026.2.3, 2026.3). Exploitation confirmed by multiple independent vendors (watchTowr, Action1, Rescana) reporting active attacks on December 2-3, 2026. High offensive relevance for CI/CD infrastructure attack surface; enables downstream supply-chain compromise and credential exfiltration.
+- evidence:
+  - 2026-12-03 — https://www.helpnetsecurity.com/?p=393139 — Help Net Security: Critical TeamCity flaw allows unauthenticated attackers to pose as build agents and grab secrets (CVE-2026-136858).
+  - 2026-12-03 — https://www.action1.com/vulnerabilities/cve-2026-136858/ — Action1: CVE-2026-136858 JetBrains TeamCity agent authentication bypass, actively exploited exploitation tracking.
+  - 2026-12-03 — https://www.rescana.com/post/jetbrains-teamcity-cve-2026-136858-agent-authentication-bypass-exploitation-attempts-update-now — Rescana: JetBrains TeamCity CVE-2026-136858 agent authentication bypass, exploitation attempts observed, patch guidance.
+  - 2026-12-03 — https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents — BleepingComputer: Critical JetBrains TeamCity flaw exploited to hijack build agents and steal CI/CD credentials.
+  - 2026-12-03 — https://www.csoonline.com/article/4256998/jetbrains-teamcity-flaw-exploited-in-the-wild-to-steal-dev-credentials.html — CSO Online: JetBrains TeamCity flaw exploited in the wild to steal developer and CI/CD credentials.
 
 ### id: initial-access-oracle-oim-001 — Oracle Identity Manager Pre-Auth RCE (CVE-2025-61757)
 - stage: seed

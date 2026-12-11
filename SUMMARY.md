@@ -1,5 +1,5 @@
-# Red Team Radar — 2026-12-10
+# Red Team Radar — 2026-12-11
 
-- **Quiet** · Activity level NORMAL. 6 new CISA KEV entries (mostly unverified, indexing lag); CVE-2026-145693 (Exchange OWA XSS zero-day) active exploitation confirmed, already seeded. No new multi-vendor trends identified.
-- **Evidence** · Exchange OWA XSS CVE-2026-145693 receiving continued exploitation tracking and vendor guidance updates (→ [initial-access-exchange-owa-001](#initial-access-exchange-owa-001)).
-- **Study Pick** · Exchange OWA XSS zero-day: multi-vendor coverage (Upwind, Ostorlab, Dark Reading, CERT-EU) on unauthenticated session hijacking and credential harvesting vectors for email infrastructure. Session-hijacking tradecraft applicable to defense-in-depth testing.
+- **New trend** · [CVE-2026-136858 (JetBrains TeamCity CI/CD agent auth bypass)](https://www.helpnetsecurity.com/?p=393139) — Unauthenticated attackers impersonate build agents, stealing CI/CD credentials. 5+ independent sources reporting exploitation (watchTowr, Action1, Rescana, CSO Online, BleepingComputer) (→ [ci-cd-jetbrains-teamcity-auth-bypass-001](#ci-cd-jetbrains-teamcity-auth-bypass-001)).
+- **Quiet** · No new CISA KEV entries, no tool releases, no stage transitions. All 8 dormant trends remain unchanged (21+ days quiet).
+- **Study Pick** · CVE-2026-136858 tradecraft: TeamCity CI/CD agent hijacking enables downstream supply-chain attack via credential theft and artifact modification. Weaponizable attack surface for red teams targeting development infrastructure.

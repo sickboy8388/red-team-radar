@@ -3,21 +3,20 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-11
 
-![trends](https://img.shields.io/badge/trends-15-3266ad?style=flat-square)
-![seed](https://img.shields.io/badge/seed-6-9c27b0?style=flat-square)
-![emerging](https://img.shields.io/badge/emerging-1-ff9800?style=flat-square)
+![trends](https://img.shields.io/badge/trends-16-3266ad?style=flat-square)
+![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
 ![watchlist](https://img.shields.io/badge/watchlist-45-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--10-2f9e44?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--11-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-10 / normal activity continuation)
+## Since last scan (2026-12-11 / quiet day)
 
-- **Exchange OWA XSS zero-day active exploitation** — [MSRC CVE-2026-145693](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693): Unauthenticated session hijacking and email theft in Outlook Web Access. Temporarily mitigated via CSP; permanent patch pending. Multi-vendor technical coverage (Upwind, Ostorlab, Dark Reading, CERT-EU). Already seeded; active threat continues.
+- **New seed trend:** [CVE-2026-136858 (JetBrains TeamCity CI/CD agent auth bypass)](https://www.helpnetsecurity.com/?p=393139) — CVSS 9.1. Unauthenticated attackers impersonate authorized build agents, stealing CI/CD credentials and infrastructure access. Multiple exploitation reports Dec 2-3 (watchTowr, Action1, Rescana, CSO Online, BleepingComputer). Patches available (2026.1.7, 2026.2.3, 2026.3).
 
-- **CISA KEV additions (2026-12-09)** — 6 new entries: CVE-2026-131530 (Cisco SEG), CVE-2026-144435 (F5 AI Guardrails), CVE-2026-145717 (F5 BIG-IP APM), CVE-2026-142748 (Microsoft .NET), CVE-2026-23871 (WhatsApp), CVE-2026-52910 (Linux Kernel). Most unverified due to indexing lag; Exchange OWA already tracked; others queued for independent corroboration.
+- **All existing trends stable** — 8 dormant trends remain quiet (21+ days); Exchange OWA, Oracle OIM, Drupal, npm PhantomRaven unchanged. No new evidence; no stage transitions.
 
 - **npm supply-chain worm (PhantomRaven) continuation** — [Rescana analysis](https://www.rescana.com/post/phantomraven-supply-chain-attack-126-malicious-npm-packages-stealing-github-tokens-and-ci-cd-secrets): 126+ malicious packages, 86k+ downloads, self-propagating credential stealer. Already seeded; no new variants identified this run.
 
