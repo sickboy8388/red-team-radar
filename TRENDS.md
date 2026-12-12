@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-11 (Daily scan day 27: QUIET activity. 1 new seed trend seeded (CVE-2026-136858 JetBrains TeamCity CI/CD agent authentication bypass, CVSS 9.1, multiple exploitation reports Dec 2-3, 5+ independent sources). No new CISA KEV entries this run; prior entries (Dec 3-4) remain mostly unverified. No new tool releases. All dormant/quiet trends unchanged. Activity level: QUIET (single high-confidence finding; no high-velocity cluster). 8 seed, 8 dormant, 16 total active trends. Coverage: WebSearch 6 primary threat lanes executed + verification searches on critical CVEs + tool release checks + CISA KEV monitoring. Tavily-equivalent searches functional. 1 new seed trend promoted from multiple independent vendor exploitation reports.)
+Last updated: 2026-12-12 (Daily scan day 28: NORMAL activity. 1 new seed trend seeded (CVE-2026-142748 NemesIIS ASP.NET pre-auth RCE, CVSS 9.8, Microsoft patched Dec 8, UK NCSC confirmed active exploitation Dec 9, CISA KEV added Dec 9; 3+ independent sources). No new tool releases. All prior trends unchanged. Activity level: NORMAL (single new critical finding with strong multi-vendor confirmation). 9 seed, 8 dormant, 17 total active trends. Coverage: Tavily 6 parallel searches (critical CVE, pre-auth RCE, C2, EDR evasion, Kerberos, supply-chain); primary blogs swept (no new posts Dec 7-12); CISA KEV, NVD (degraded), GHSA checked; tool releases checked; GitHub discovery topics searched. 1 new seed trend promoted from CISA KEV + vendor verification.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.
@@ -214,6 +214,17 @@ Seed the ledger by running the daily routine. Each trend block looks like:
   - 2026-12-09 — https://www.stepsecurity.io/blog/another-npm-supply-chain-attack-the-is-package-compromise — StepSecurity: "is" package compromise phishing campaign, maintainer account takeover, malicious code distribution.
   - 2026-12-09 — https://www.rescana.com/post/phantomraven-supply-chain-attack-126-malicious-npm-packages-stealing-github-tokens-and-ci-cd-secrets — Rescana: PhantomRaven campaign analysis, 126 package cluster, multi-stage infection chain, CI/CD credential exfiltration.
 
+### id: initial-access-nemesiis-001 — NemesIIS ASP.NET Pre-Auth RCE (CVE-2026-142748)
+- stage: seed
+- confidence: high
+- last_evidence: 2026-12-09
+- aliases: [NemesIIS, CVE-2026-142748, ASP.NET RCE, Microsoft .NET pre-auth code execution]
+- notes: Critical pre-authentication remote code execution vulnerability in Microsoft ASP.NET on .NET Framework 3.5 and 4.6.2–4.8.1 (CVSS 9.8). Microsoft patched on December 8, 2026. UK National Cyber Security Centre (NCSC) confirmed active exploitation on December 9, 2026. CISA added to Known Exploited Vulnerabilities (KEV) catalog on December 9, 2026, with federal mandate. Attack vector: specially crafted HTTP requests to vulnerable ASP.NET applications trigger memory corruption enabling arbitrary code execution on the server. Affects all ASP.NET deployments using .NET Framework versions in scope without immediate patching. High offensive relevance for initial access targeting web platforms and infrastructure hosting ASP.NET applications. Active exploitation in the wild confirmed by multiple independent vendors (Qualys, UK NCSC, CISA tracking).
+- evidence:
+  - 2026-12-09 — https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now — Qualys: NemesIIS (CVE-2026-142748) critical RCE vulnerability analysis, affected frameworks, and remediation guidance.
+  - 2026-12-09 — https://www.ncsc.gov.uk/collection/active-cyber-defence-publications — UK NCSC: Confirmation of active exploitation of CVE-2026-142748 in the wild (December 9, 2026).
+  - 2026-12-09 — https://www.cisa.gov/known-exploited-vulnerabilities-catalog — CISA Known Exploited Vulnerabilities (KEV): CVE-2026-142748 added December 9, 2026, with active exploitation confirmation and federal mandate.
+
 ---
 
 ## blockers
@@ -230,6 +241,8 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 <!-- Below-bar / unverified signals. Cap ~35 (high-activity adjustment). Line format:
 - YYYY-MM-DD — https://... — context — [unverified | N groups so far] -->
 
+- 2026-12-12 — https://www.bleepingcomputer.com/news/security/supply-chain-attack-hits-npm-package-with-45-000-weekly-downloads — npm supply-chain attack (malicious versions 2.0.83, 2.0.84, 1.0.110; 45,000 weekly downloads affected). Payload: hidden directory creation (~/.node_modules), dependency hijacking via axios/socket.io-client. Supply-chain axis. Single vendor (BleepingComputer); malicious versions removed from registry but previously installed packages remain at risk.
+- 2026-12-12 — https://github.com/Cy83rTR0n/EDRBypassZoo — EDRBypassZoo: GitHub PoC collection for EDR evasion techniques (IAT unhooking, syscall spoofing, stack manipulation, memory unhooking, direct syscalls). EDR/evasion axis. Single researcher; covers detection-evasion tradecraft. Awaiting secondary researcher analysis and operational coverage.
 - 2026-12-09 — https://blog.it-learn.io/posts/2026-09-24-check-point-vpn-zero-day-cve-2026-85102-pre-auth-rce — CVE-2026-85102 (Check Point VPN pre-auth RCE, CVSS 9.8, IKE certificate handling buffer overflow). Edge device/VPN axis. Single vendor (Check Point); pre-authentication attack surface on VPN gateways.
 - 2026-12-09 — https://www.blackfog.com/lotus-c2-new-framework-sold-as-a-cybercrime-kit — Lotus C2 framework (new command-and-control framework marketed as security testing platform). C2/evasion axis. Single vendor discovery (BlackFog report); multi-platform execution and credential stealing capabilities.
 - 2026-12-09 — https://cyberpress.org/open-source-c2-framework — AdaptixC2 exploitation (open-source C2 framework weaponized by threat actors). C2/evasion axis. Single vendor exploitation tracking (Silent Push); Go-based modular framework being actively deployed in ransomware operations.
