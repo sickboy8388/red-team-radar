@@ -3,24 +3,20 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-14
 
 ![trends](https://img.shields.io/badge/trends-17-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-52-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--13-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-37-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--14-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-13 / normal day)
+## Since last scan (2026-12-14 / quiet day)
 
-- **Shai-Hulud npm supply-chain worm** discovered — [180+ malicious packages](https://www.securityweek.com/shai-hulud-supply-chain-attack-worm-used-to-steal-secrets-180-npm-packages-hit), 40+ compromised maintainer accounts, 700+ malicious versions. Self-propagating worm steals GitHub tokens, npm tokens, CI/CD secrets. 3+ independent vendors (SecurityWeek, StepSecurity, Rescana) but requires campaign distinction verification vs. PhantomRaven (126 packages). High offensive relevance for supply-chain attack via credential exfiltration.
+- **Day 30 quiet continuation** — No new trends seeded. All 9 seed trends stable and unchanged from prior seeding (Dec 7–13 high-activity cluster). observation_queue stable at ~37 items (high-activity period cap). No multi-vendor trend-bar items identified Dec 14.
 
-- **CVE-2026-131530 (Cisco Secure Email Gateway)** queued — [Code injection vulnerability](https://beazley.security/alerts-advisories/critical-code-injection-vulnerability-in-cisco-secure-email-gateway-under-active-exploitation-cve-2026-131530) with active exploitation confirmed December 2026. Email platform initial-access axis. Single vendor; awaiting independent corroboration and CISA KEV status.
-
-- **CVE-2026-58072/58073 (Veeam VSPC)** queued — [Active exploitation confirmed](https://techjacksolutions.com/scc-intel/active-exploitation-reported-for-critical-veeam-service-provider-console-flaws-cve-2026-58072-and-cve-2026-58073) by Canadian Centre for Cyber Security (federal advisory). Infrastructure/backup attack surface; potential trend bar eligibility pending 3rd vendor corroboration.
-
-- **Coverage status** — Tavily 6/6 primary threat lanes successful. Primary blogs 10/13 opened (no new on-axis posts since Dec 7). CISA KEV, GHSA checked; NVD API degraded but mitigated. No blockers. Activity: NORMAL.
+- **Coverage status** — Tavily 6/6 primary threat lanes all productive (100% hit rate). Primary blogs 10/13 opened; no new on-axis posts since Dec 7. NVD, CISA KEV, GHSA all checked; NVD API parameter degradation mitigated. No access blockers. Network access stable. Activity: QUIET.
 
 ---
 
