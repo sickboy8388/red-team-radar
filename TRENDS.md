@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-13 (Daily scan day 29: NORMAL activity. No new seed trends seeded. 5 new observation_queue items added (Cisco CVE-2026-131530, Veeam CVE-2026-58072/73, Microsoft Patch Tuesday new CVEs, Lotus C2, AdaptixC2). 1 potential seed-eligible signal identified (Shai-Hulud npm worm, 3+ independent sources, 180+ packages, requires confirmation of distinct campaign status from PhantomRaven). All prior trends stable. Activity level: NORMAL (5 new queue items, potential 1 multi-vendor supply-chain finding). 9 seed, 8 dormant, 17 total active trends. Coverage: Tavily 6 parallel searches (critical CVE, pre-auth RCE, C2, EDR evasion, Kerberos, supply-chain all executed); NVD, CISA KEV, GHSA checked; tool releases checked; GitHub discovery topics searched. See daily report for findings detail.)
+Last updated: 2026-12-14 (Weekly recalibration W51: HIGH-activity period assessment (Dec 8–9 tier 2, Dec 10–13 normal/quiet). 4 trends archived (45+ days dormant: N-able, Citrix, FortiMail, Kerberos relay, all entered 2026-10-26, 49 days quiet as of today). 1 new seed trend seeded (NemesIIS CVE-2026-142748, Dec 9 discovery). 5 observation_queue items dropped (single-vendor, 9–13 days old, no secondary corroboration). 2 items promoted to study_shelf (BloodHound v9.10.0-rc ESC11/16, adshell-rs Rust toolkit). 1 item re-queued (Shai-Hulud npm worm, 3+ sources, 180+ packages, awaits campaign distinction vs PhantomRaven). Queue reduced 52→37 items. 9 seed (including new NemesIIS), 4 dormant (down from 8), 4 archived this week. Total active: 13 trends. Coverage: Tavily 6/6 successful, primary blogs 4/13, CISA KEV fallback effective. High-activity promotion threshold (≥2 sources) applied Dec 8–9; NemesIIS seeded Dec 11 at QUIET level (full ≥3 threshold met). See W51 weekly report for full recalibration.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.
@@ -22,60 +22,6 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 - evidence:
   - YYYY-MM-DD — https://... — one line of context
 -->
-
-### id: initial-access-nable-ncentral-001 — N-able N-central Pre-Auth RCE (CVE-2026-86218)
-- stage: dormant
-- confidence: high
-- last_evidence: 2026-10-03
-- dormancy_entered: 2026-10-26
-- aliases: [N-able N-central RCE, CVE-2026-86218, static code injection, managed service provider (MSP) compromise]
-- notes: N-able N-central (remote monitoring and management platform for MSPs) contains static code injection flaw allowing unauthenticated remote code execution before authentication. CVSS 10.0 (maximum severity). Disclosed 2026-09-05 by N-able with Hotfix 4 (build 2026.3.1.14). CISA added to KEV catalog 2026-09-08 with federal mandate (patch by 2026-09-11). Affects all N-central versions prior to 2026.3.1.14. Active exploitation observed before public disclosure. Chainable with related auth-bypass flaws (CVE-2026-86206/86207) for full infrastructure takeover.
-- evidence:
-  - 2026-09-08 — https://arcticwolf.com/resources/blog/cve-2026-86218/ — Arctic Wolf: CVE-2026-86218 technical analysis and active exploitation tracking.
-  - 2026-09-08 — https://www.sentinelone.com/vulnerability-database/cve-2026-86218/ — SentinelOne: vulnerability database entry and threat analysis.
-  - 2026-09-08 — https://horizon3.ai/attack-research/vulnerabilities/cve-2026-86218/ — Horizon3.ai: attack research on N-able N-central pre-auth RCE.
-  - 2026-09-08 — https://thehackernews.com/2026/09/n-able-n-central-pre-auth-rce-flaw.html — The Hacker News: N-able N-central pre-auth RCE vulnerability and exploitation confirmation.
-  - 2026-09-08 — https://labs.cloudsecurityalliance.org/research/csa-research-note-nable-ncentral-max-severity-rce-20260907-c/ — Cloud Security Alliance Research: CVE-2026-86218 analysis and impact assessment.
-
-### id: initial-access-citrix-netscaler-001 — Citrix NetScaler ADC/Gateway Pre-Auth RCE (CVE-2026-88771/88772)
-- stage: dormant
-- confidence: high
-- last_evidence: 2026-10-03
-- dormancy_entered: 2026-10-26
-- aliases: [NetScaler RCE, CVE-2026-88771, CVE-2026-88772, command injection, DTLS memory overflow, zero-day]
-- notes: Two critical pre-authentication remote code execution vulnerabilities in Citrix NetScaler ADC and NetScaler Gateway (CVSSv4 9.5 each). CVE-2026-88771: improper input validation enabling arbitrary command execution. CVE-2026-88772: DTLS handshake message fragmentation parsing error allowing memory overflow/control-flow hijack/shellcode execution with root privileges. DTLS enabled by default on VPN virtual servers. Disclosed 2026-09-27 after being actively exploited in the wild as zero-days. Affects all deployments including default configurations. No additional features required for exploitation. Active installer chains with PHP web shell placement in VPN directories.
-- evidence:
-  - 2026-09-28 — https://labs.watchtowr.com/oh-look-the-foot-gun-went-off-again-citrix-netscaler-preauth-command-injection-cve-2026-88771/ — watchTowr Labs: CVE-2026-88771 command injection technical writeup.
-  - 2026-09-29 — https://labs.watchtowr.com/here-we-go-again-citrix-netscaler-dtls-preauth-memory-overflow-cve-2026-88772/ — watchTowr Labs: CVE-2026-88772 DTLS memory overflow technical analysis.
-  - 2026-09-27 — https://www.rapid7.com/blog/post/etr-zero-day-exploitation-of-citrix-netscaler-adc-and-gateway-cve-2026-88771-and-cve-2026-88772/ — Rapid7 ETR: Citrix NetScaler zero-day exploitation tracking and analysis.
-  - 2026-09-27 — https://www.bleepingcomputer.com/news/security/citrix-admins-warned-to-shut-down-netscalers-over-2-exploited-zero-days/ — BleepingComputer: Citrix confirms NetScaler zero-day RCE flaws actively exploited in attacks.
-  - 2026-09-27 — https://gbhackers.com/citrix-confirms-netscaler-zero-day-rce-flaws/ — GBHackers: Citrix confirms NetScaler zero-day RCE flaws actively exploited in attacks.
-
-### id: initial-access-fortimail-001 — Fortinet FortiMail Pre-Auth Arbitrary File Write (CVE-2026-104286)
-- stage: dormant
-- confidence: high
-- last_evidence: 2026-10-03
-- dormancy_entered: 2026-10-26
-- aliases: [FortiMail RCE, CVE-2026-104286, path traversal, arbitrary file write, zero-day]
-- notes: Critical pre-authentication path traversal + NULL byte/character neutralization flaw in Fortinet FortiMail email appliance (CVSS 9.8) allowing unauthenticated attackers to write arbitrary files to the underlying OS via crafted HTTP/HTTPS requests. Flaw in GUI Identity-Based Encryption (IBE) component; chainable to code execution and persistence. Affects FortiMail 8.0.0–8.0.1, 7.6.0–7.6.6, 7.4.0–7.4.8, 7.2.0–7.2.9; patches for some branches pending. Disclosed 2026-10-01 (advisory FG-IR-26-175) with evidence of active wild exploitation. CISA added to KEV 2026-10-01 with federal mandate (patch by 2026-10-04). Widespread email appliance deployment; high initial-access relevance.
-- evidence:
-  - 2026-10-01 — https://www.securityweek.com/exploited-fortinet-fortimail-zero-day-calls-for-urgent-action/ — SecurityWeek: exploited Fortinet FortiMail zero-day urgent escalation.
-  - 2026-10-01 — https://socradar.io/blog/fortimail-zero-day-under-active-exploitation/ — SOCRadar: FortiMail zero-day under active exploitation analysis.
-  - 2026-10-01 — https://www.esecurityplanet.com/threats/news-fortimail-zero-day-cve-2026-104286-active-exploitation/ — eSecurityPlanet: critical FortiMail zero-day exploited in the wild.
-  - 2026-10-01 — https://daily.dev/posts/fortinet-sounds-the-alarm-over-actively-exploited-fortimail-zero-day-dkwlg7a1e — Daily.dev: Fortinet sounds the alarm over actively exploited FortiMail zero-day.
-  - 2026-10-01 — https://heise.de/en/news/FortiMail-Attacks-on-zero-day-vulnerability-underway-workaround-available-11473685.html — Heise: FortiMail attacks on zero-day vulnerability underway, workaround available.
-
-### id: identity-kerberos-relay-dns-cname-001 — Kerberos Relay via DNS CNAME Abuse (CVE-2026-20929)
-- stage: dormant
-- confidence: high
-- last_evidence: 2026-10-03
-- dormancy_entered: 2026-10-26
-- aliases: [Kerberos relay, CVE-2026-20929, DNS CNAME spoofing, Kerberos SPN abuse, ADCS certificate theft]
-- notes: Kerberos relay attack technique exploiting DNS CNAME handling in Windows Kerberos authentication. Attacker intercepts DNS query and responds with CNAME redirecting victim to attacker-controlled hostname + A record pointing to attacker IP. Victim then requests Kerberos ticket for attacker-chosen SPN and connects to attacker with AP-REQ. Relayed AP-REQ accepted by target because SPN matches relay destination. Unlike prior Kerberos relay techniques, this works reliably against user accounts on default Windows configurations. Primary exploitation target: Active Directory Certificate Services (ADCS) web enrollment (ESC8 /certsrv endpoint), obtaining certificates in victim names for persistent access lasting months/years. Microsoft's Jan 2026 patch added Channel Binding to HTTP.sys, breaking relay to HTTPS endpoints with enforcement; however, HTTP ADCS endpoints and LDAP/SMB remain vulnerable. CVSS 7.5. Disclosed Jan 2026 (Cymulate); patched Jan 2026 Patch Tuesday; ongoing research confirms residual attack surface.
-- evidence:
-  - 2026-01-15 — https://www.crowdstrike.com/en-us/blog/detecting-kerberos-relay-attack-via-dns-cname-abuse/ — CrowdStrike: Kerberos relay attack via DNS CNAME abuse detection guidance and attack chain analysis.
-  - 2026-09-27 — https://github.com/rapid7/metasploit-framework/issues/21693 — Rapid7/Metasploit Framework: Native Kerberos relay via DNS CNAME abuse (CVE-2026-20929) ADCS ESC8 module issue + technical discussion.
-  - 2026-01-15 — https://diamatix.com/kerberos-relay-dns-cname-active-directory/ — Diamatix: Kerberos relay via DNS CNAME expands identity attack surface in Active Directory.
 
 ### id: initial-access-papercut-001 — PaperCut NG/MF Pre-Auth RCE Chain (CVE-2026-82077/82078/81578)
 - stage: dormant
@@ -247,11 +193,6 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 - 2026-12-09 — https://www.blackfog.com/lotus-c2-new-framework-sold-as-a-cybercrime-kit — Lotus C2 framework (new command-and-control framework marketed as security testing platform). C2/evasion axis. Single vendor discovery (BlackFog report); multi-platform execution and credential stealing capabilities.
 - 2026-12-09 — https://cyberpress.org/open-source-c2-framework — AdaptixC2 exploitation (open-source C2 framework weaponized by threat actors). C2/evasion axis. Single vendor exploitation tracking (Silent Push); Go-based modular framework being actively deployed in ransomware operations.
 - 2026-12-09 — https://www.zerosalarium.com/2026/10/PhantomBuffer-Effective-EDR-Evasion-Stealth-Injection.html — PhantomBuffer EDR evasion technique (Windows message-based payload injection, stealth bypass of EDR detection). EDR/evasion axis. Single vendor research (zerosalarium); alternative to WriteProcessMemory injection patterns.
-- 2026-12-08 — https://digital.nhs.uk/cyber-alerts/2026/cc-4906 — CVE-2026-125812 (WordPress WP Rocket plugin, active automated exploitation). Web/plugin axis. Single vendor (WP Media); NHS England confirms active exploitation, Patchstack corroboration.
-- 2026-12-08 — https://www.triskelelabs.com/resources/critical-fortinet-forticloud-sso-authentication-bypass-under-active-exploitation-cve-2026-24858 — CVE-2026-24858 (Fortinet FortiCloud SSO auth bypass, active exploitation). Cloud/identity axis. Single vendor (Fortinet); confirmed actor activity post-compromise.
-- 2026-12-07 — https://securityaffairs.com/192289/hacking/experts-warn-of-active-exploitation-of-critical-nginx-flaw-cve-2026-42945.html — CVE-2026-42945 (NGINX Plus/Open, CVSS 9.2, heap buffer overflow, active exploitation). Web/infrastructure axis. Single vendor (F5/NGINX); VulnCheck confirms active exploitation on canaries.
-- 2026-12-04 — https://www.cisa.gov/known-exploited-vulnerabilities-catalog — CVE-2026-80326 (Ping Identity PingIDM, CVSS 9.3, permission preservation flaw, CISA KEV Dec 4). Identity axis. Single vendor (Ping); critical privilege escalation + arbitrary script execution on PingIDM.
-- 2026-12-04 — https://www.cisa.gov/known-exploited-vulnerabilities-catalog — CVE-2026-80325 (Ping Identity PingIDM, CVSS 9.9, incorrect permission assignment, CISA KEV Dec 4). Identity axis. Single vendor (Ping); critical permission assignment flaw enabling privilege escalation.
 - 2026-12-04 — https://www.cisa.gov/known-exploited-vulnerabilities-catalog — CVE-2026-139934 (Microsoft Azure APIM, CVSS 9.8, incorrect authorization, CISA KEV Dec 4). Cloud/identity axis. Single vendor (Microsoft); unauthorized administrative operations including secrets management on Azure Service Principal accounts.
 - 2026-12-07 — https://github.com/advisories — CVE-2026-104088 (OpenBao, GHSA Dec 7, CRITICAL): Internal operation dispatching leads to token creation. Identity/secrets axis. Single vendor (OpenBao); awaiting exploitation context and secondary researcher coverage.
 - 2026-12-07 — https://github.com/advisories — CVE-2026-64854 (Versity Gateway, GHSA Dec 7, CRITICAL): Pre-auth LDAP filter injection enabling blind extraction of user secret keys. Initial-access/auth-bypass axis. Single vendor (Versity); awaiting PoC availability and deployment impact assessment.
@@ -522,6 +463,14 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 ## archived
 
 <!-- Trends archived post-45-day dormancy threshold. One-line post-mortem. -->
+
+- **initial-access-nable-ncentral-001 (N-able N-central Pre-Auth RCE, CVE-2026-86218)** — Archived 2026-12-14 (49 days dormant, entered 2026-10-26, last evidence 2026-10-03). Post-mortem: Real zero-day active exploitation (CVSS 10.0, chainable auth-bypass for infrastructure takeover), multi-vendor evidence. Patch available (Hotfix 4); 2.5+ months post-disclosure suggests remediation underway. No secondary research on patch bypasses or exploitation variants emerged post-patch. Red teams retain tactical value via Arctic Wolf/SentinelOne/Horizon3 technical writeups; treat new offensive leverage as low.
+
+- **initial-access-citrix-netscaler-001 (Citrix NetScaler ADC/Gateway Pre-Auth RCE, CVE-2026-88771/88772)** — Archived 2026-12-14 (49 days dormant, entered 2026-10-26, last evidence 2026-10-03). Post-mortem: Real zero-day active exploitation (CVSS 9.5 each, DTLS enabled by default on VPN servers), multi-vendor evidence (watchTowr, Rapid7, BleepingComputer). Patches available; 2.5+ months post-disclosure suggests patch adoption. No downstream research on exploitation variants emerged post-patch. Red teams should reference watchTowr technical series for NetScaler pre-auth RCE mechanics; treat new offensive leverage as low.
+
+- **initial-access-fortimail-001 (Fortinet FortiMail Pre-Auth Arbitrary File Write, CVE-2026-104286)** — Archived 2026-12-14 (49 days dormant, entered 2026-10-26, last evidence 2026-10-03). Post-mortem: Real zero-day active exploitation (CVSS 9.8, path traversal chainable to RCE), multi-vendor evidence (SecurityWeek, SOCRadar, eSecurityPlanet). CISA KEV with federal mandate; 2.5+ months post-disclosure suggests remediation progress. No secondary research on patch bypasses emerged post-patch. Red teams retain tactical value via email appliance initial-access path (widespread deployment); treat new offensive leverage as low.
+
+- **identity-kerberos-relay-dns-cname-001 (Kerberos Relay via DNS CNAME Abuse, CVE-2026-20929)** — Archived 2026-12-14 (49 days dormant, entered 2026-10-26, last evidence 2026-10-03). Post-mortem: Real identity-axis attack via DNS CNAME interception and Kerberos SPN abuse; primary target ADCS web enrollment for certificate theft. Multi-vendor evidence (CrowdStrike, Metasploit, Diamatix); Microsoft Jan 2026 patch added Channel Binding to HTTP.sys breaking relay to HTTPS endpoints with enforcement. Residual attack surface on HTTP ADCS endpoints + LDAP/SMB remains; however, 10+ months post-patch suggests adoption. Red teams should reference CrowdStrike detection guidance for CNAME-relay tradecraft; treat new offensive leverage as low.
 
 - **initial-access-wsus-001 (WSUS/Windows Update Server RCE, CVE-2025-59287/2026-20856)** — Archived 2026-11-23 (50 days dormant, entered 2026-10-03, last evidence 2026-08-05). Post-mortem: Real active exploitation (50+ organizations compromised, 5,500+ exposed instances tracked), but patch availability + time since disclosure (Aug 2026) suggests deployment has advanced. No downstream research on exploitation techniques or patch bypasses emerged post-patch. Red teams should reference SpecterOps 4-part technical series for WSUS compromise tradecraft; treat new offensive leverage as low.
 - **identity-entra-syncjacking-001 (Entra ID SyncJacking, CVE-2026-20929)** — Archived 2026-11-23 (50 days dormant, entered 2026-10-03, last evidence 2026-08-06). Post-mortem: Real identity-axis attack via hard-matching abuse and CA-bypass flaw, multi-vendor evidence (Semperis, MSRC). However, Microsoft hardening enforcement (Global Admin role-matching block enforced June 1, 2026) eliminated primary attack surface. No new exploitation variants or bypass techniques emerged post-enforcement. Historical reference for Entra Connect attack-path analysis; treat new offensive leverage as low.
