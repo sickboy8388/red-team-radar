@@ -3,20 +3,20 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-15
 
-![trends](https://img.shields.io/badge/trends-17-3266ad?style=flat-square)
+![trends](https://img.shields.io/badge/trends-13-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-37-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--14-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-49-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--15-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-14 / quiet day)
+## Since last scan (2026-12-15 / quiet day)
 
-- **Day 30 quiet continuation** — No new trends seeded. All 9 seed trends stable and unchanged from prior seeding (Dec 7–13 high-activity cluster). observation_queue stable at ~37 items (high-activity period cap). No multi-vendor trend-bar items identified Dec 14.
+- **Day 31 quiet continuation** — No new trends seeded. All 9 seed trends stable and unchanged from Dec 7–13 high-activity cluster seeding. observation_queue stable at ~40 items (high-activity period cap). No multi-vendor trend-bar items identified Dec 15. All Tavily threat-search findings already captured in prior ledger entries.
 
-- **Coverage status** — Tavily 6/6 primary threat lanes all productive (100% hit rate). Primary blogs 10/13 opened; no new on-axis posts since Dec 7. NVD, CISA KEV, GHSA all checked; NVD API parameter degradation mitigated. No access blockers. Network access stable. Activity: QUIET.
+- **Coverage status** — Tavily 6/6 primary threat lanes all productive (100% hit rate). All CVEs, C2 frameworks, EDR evasion techniques, Kerberos relay research, and npm supply-chain attacks already tracked. CISA KEV persistent blocker (since 2026-08-26). NVD + GHSA session-scoped. No access blockers. Activity: QUIET.
 
 ---
 
