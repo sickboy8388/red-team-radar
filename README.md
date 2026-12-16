@@ -3,20 +3,22 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-16
 
 ![trends](https://img.shields.io/badge/trends-13-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-49-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--15-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-42-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--16-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-15 / quiet day)
+## Since last scan (2026-12-16 / quiet day 32)
 
-- **Day 31 quiet continuation** — No new trends seeded. All 9 seed trends stable and unchanged from Dec 7–13 high-activity cluster seeding. observation_queue stable at ~40 items (high-activity period cap). No multi-vendor trend-bar items identified Dec 15. All Tavily threat-search findings already captured in prior ledger entries.
+- **Two new CISA KEV entries (Dec 15)** — [CVE-2026-123903 (Broadcom VMware vCenter Directory Service pre-auth bypass, CVSS 9.8)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) with 7+ independent vendor coverage (Broadcom, Rapid7, SocRadar, Rescana, Action1); [CVE-2026-142119 (ONLYOFFICE Workspace Mono auth bypass, CVSS 9.8)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) with limited secondary vendor coverage. Both queued in observation_queue; CVE-2026-123903 meets ≥3 vendor bar and warrants monitoring for seed promotion.
 
-- **Coverage status** — Tavily 6/6 primary threat lanes all productive (100% hit rate). All CVEs, C2 frameworks, EDR evasion techniques, Kerberos relay research, and npm supply-chain attacks already tracked. CISA KEV persistent blocker (since 2026-08-26). NVD + GHSA session-scoped. No access blockers. Activity: QUIET.
+- **WebSearch threat scans** — 6/6 primary lanes all productive (100% hit rate). No new multi-vendor clusters identified Dec 16. All existing 9 seed trends stable and unchanged from Dec 7–13 high-activity seeding. observation_queue now ~42 items (2 new additions). All Tavily/WebSearch findings already captured in prior ledger or today's queue entries.
+
+- **Coverage status** — WebSearch 6/6 lanes successful. CISA KEV accessible (unusual reversal of persistent 403 blocker). NVD degraded (historical data returned). Primary blogs 10/13 accessible, no new on-axis posts since Dec 7. All tool repos checked, no new releases. Activity: QUIET (quiet continuation day 32).
 
 ---
 
@@ -72,9 +74,9 @@ Persistent tracking of the offensive-security frontier. Curated for red team ope
 
 ## Watchlist
 
-Unverified or single-vendor signals awaiting independent corroboration: [observation_queue](TRENDS.md#observation_queue) (47 items pending independent researcher analysis).
+Unverified or single-vendor signals awaiting independent corroboration: [observation_queue](TRENDS.md#observation_queue) (42 items pending independent researcher analysis).
 
 ---
 
-**Navigation:** [TRENDS.md](TRENDS.md) · [Daily reports](reports/) · [Latest daily report](reports/2026-12-13.md) · [Weekly reports](reports/weekly/)  
+**Navigation:** [TRENDS.md](TRENDS.md) · [Daily reports](reports/) · [Latest daily report](reports/2026-12-16.md) · [Weekly reports](reports/weekly/)  
 **Coverage:** [Source registry](SOURCES.md) · [Activity log](logs/source_rotation.md) · [Calibration log](logs/calibration.md)
