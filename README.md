@@ -3,22 +3,26 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-16
+**Last updated:** 2026-12-17
 
 ![trends](https://img.shields.io/badge/trends-13-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-42-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--16-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-51-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--17-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-16 / quiet day 32)
+## Since last scan (2026-12-17 / quiet day 33)
 
-- **Two new CISA KEV entries (Dec 15)** — [CVE-2026-123903 (Broadcom VMware vCenter Directory Service pre-auth bypass, CVSS 9.8)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) with 7+ independent vendor coverage (Broadcom, Rapid7, SocRadar, Rescana, Action1); [CVE-2026-142119 (ONLYOFFICE Workspace Mono auth bypass, CVSS 9.8)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) with limited secondary vendor coverage. Both queued in observation_queue; CVE-2026-123903 meets ≥3 vendor bar and warrants monitoring for seed promotion.
+- **[TeamCity CVE-2026-136858 confirmed under active exploitation in December 2026](https://www.action1.com/vulnerabilities/cve-2026-136858/)** — Multi-vendor tracking (Action1, Rescana, HelpNetSecurity) confirms CI/CD infrastructure compromise vector remains active. No new evidence accumulation; existing seed trend.
 
-- **WebSearch threat scans** — 6/6 primary lanes all productive (100% hit rate). No new multi-vendor clusters identified Dec 16. All existing 9 seed trends stable and unchanged from Dec 7–13 high-activity seeding. observation_queue now ~42 items (2 new additions). All Tavily/WebSearch findings already captured in prior ledger or today's queue entries.
+- **[NemesIIS CVE-2026-142748 (CVSS 9.8) under active exploitation December 2026](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now)** — Qualys, UK NCSC, CISA KEV confirmation of in-the-wild exploitation. Existing seed trend; web/application initial-access axis.
 
-- **Coverage status** — WebSearch 6/6 lanes successful. CISA KEV accessible (unusual reversal of persistent 403 blocker). NVD degraded (historical data returned). Primary blogs 10/13 accessible, no new on-axis posts since Dec 7. All tool repos checked, no new releases. Activity: QUIET (quiet continuation day 32).
+- **[Exchange OWA CVE-2026-145693 (XSS Zero-Day) under active exploitation December 2026](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693)** — Multi-vendor tracking confirms active exploitation. Email/initial-access axis; existing seed trend. No new evidence.
+
+- **WebSearch threat scans** — 6/6 primary lanes all productive (100% hit rate Dec 17). Existing seed trends confirmed under active exploitation (TeamCity, NemesIIS, Exchange OWA). No new multi-vendor trend-bar items identified. observation_queue now 51 items. All 9 seed trends stable; 4 dormant unchanged.
+
+- **Coverage status** — WebSearch 6/6 lanes successful. NVD degraded (parameter issue persists). CISA KEV fallback via web search. Primary blogs 10/13 accessible, no new on-axis posts since Dec 7. All tool repos checked, no new releases. Activity: QUIET (quiet continuation day 33).
 
 ---
 
@@ -74,9 +78,9 @@ Persistent tracking of the offensive-security frontier. Curated for red team ope
 
 ## Watchlist
 
-Unverified or single-vendor signals awaiting independent corroboration: [observation_queue](TRENDS.md#observation_queue) (42 items pending independent researcher analysis).
+Unverified or single-vendor signals awaiting independent corroboration: [observation_queue](TRENDS.md#observation_queue) (51 items pending independent researcher analysis). Newest: CVE-2026-123903 (Broadcom VMware vCenter, CVSS 9.8, 7+ vendor coverage, watch for promotion).
 
 ---
 
-**Navigation:** [TRENDS.md](TRENDS.md) · [Daily reports](reports/) · [Latest daily report](reports/2026-12-16.md) · [Weekly reports](reports/weekly/)  
+**Navigation:** [TRENDS.md](TRENDS.md) · [Daily reports](reports/) · [Latest daily report](reports/2026-12-17.md) · [Weekly reports](reports/weekly/)  
 **Coverage:** [Source registry](SOURCES.md) · [Activity log](logs/source_rotation.md) · [Calibration log](logs/calibration.md)
