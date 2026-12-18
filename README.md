@@ -3,32 +3,32 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-18
 
 ![trends](https://img.shields.io/badge/trends-13-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-51-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--17-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-43-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--18-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-17 / quiet day 33)
+## Since last scan (2026-12-18 / quiet day 34)
 
-- **[TeamCity CVE-2026-136858 confirmed under active exploitation in December 2026](https://www.action1.com/vulnerabilities/cve-2026-136858/)** — Multi-vendor tracking (Action1, Rescana, HelpNetSecurity) confirms CI/CD infrastructure compromise vector remains active. No new evidence accumulation; existing seed trend.
+- **NEW: [CVE-2026-142383 (Fortinet FortiWeb path traversal, CVSS 9.8)](https://www.rescana.com/post/fortinet-fortiweb-cve-2026-142383-flaw-can-let-attackers-act-as-admin-without-a-login-upgrade-now)** — Disclosed Dec 9; CISA KEV Dec 16 with active exploitation flag. Unauthenticated attacker bypasses authentication to execute requests as administrator. Lava Security honeypot reports exploitation since Dec 15. PoC available. Web/firewall initial-access axis. 5+ independent vendor sources (Rescana, Rapid7, SecurityWeek, SecurityOnline, SecPod, CSA Singapore). Queued for potential seed promotion.
 
-- **[NemesIIS CVE-2026-142748 (CVSS 9.8) under active exploitation December 2026](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now)** — Qualys, UK NCSC, CISA KEV confirmation of in-the-wild exploitation. Existing seed trend; web/application initial-access axis.
+- **[TeamCity CVE-2026-136858](https://www.action1.com/vulnerabilities/cve-2026-136858/)** — Agent authentication bypass enabling hijacking of build agents, credential theft, and supply-chain attack via artifact modification. Active exploitation confirmed December 2026. CI/CD infrastructure axis.
 
-- **[Exchange OWA CVE-2026-145693 (XSS Zero-Day) under active exploitation December 2026](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693)** — Multi-vendor tracking confirms active exploitation. Email/initial-access axis; existing seed trend. No new evidence.
+- **[NemesIIS CVE-2026-142748](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now)** — ASP.NET pre-auth RCE (CVSS 9.8) enabling arbitrary code execution. Confirmed active exploitation by UK NCSC and CISA KEV (Dec 9). Web/application axis.
 
-- **WebSearch threat scans** — 6/6 primary lanes all productive (100% hit rate Dec 17). Existing seed trends confirmed under active exploitation (TeamCity, NemesIIS, Exchange OWA). No new multi-vendor trend-bar items identified. observation_queue now 51 items. All 9 seed trends stable; 4 dormant unchanged.
+- **[Exchange OWA CVE-2026-145693](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693)** — XSS zero-day enabling unauthenticated session hijacking and email theft. Active exploitation confirmed December 2026. No permanent patch available.
 
-- **Coverage status** — WebSearch 6/6 lanes successful. NVD degraded (parameter issue persists). CISA KEV fallback via web search. Primary blogs 10/13 accessible, no new on-axis posts since Dec 7. All tool repos checked, no new releases. Activity: QUIET (quiet continuation day 33).
+- **Coverage status** — WebSearch 6/6 lanes all productive (100% hit rate). CISA KEV accessible (Dec 16-17 additions visible). NVD degraded (parameter issue persists). Primary blogs 10/13 accessible, no new on-axis posts since Dec 7. Activity: QUIET (quiet continuation day 34).
 
 ---
 
 ## Active trends
 
-**seed 9 · dormant 8**
+**seed 9 · dormant 4**
 
 | Trend | Stage | Latest signal |
 |-------|-------|---|
