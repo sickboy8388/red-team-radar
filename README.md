@@ -3,26 +3,28 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-19
 
 ![trends](https://img.shields.io/badge/trends-13-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-43-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--18-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-44-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--19-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-18 / quiet day 34)
+## Since last scan (2026-12-19 / quiet day 35)
 
-- **NEW: [CVE-2026-142383 (Fortinet FortiWeb path traversal, CVSS 9.8)](https://www.rescana.com/post/fortinet-fortiweb-cve-2026-142383-flaw-can-let-attackers-act-as-admin-without-a-login-upgrade-now)** — Disclosed Dec 9; CISA KEV Dec 16 with active exploitation flag. Unauthenticated attacker bypasses authentication to execute requests as administrator. Lava Security honeypot reports exploitation since Dec 15. PoC available. Web/firewall initial-access axis. 5+ independent vendor sources (Rescana, Rapid7, SecurityWeek, SecurityOnline, SecPod, CSA Singapore). Queued for potential seed promotion.
+- **NEW: [CVE-2026-131524 (Cisco ASA/FTD Critical RCE, CVSS 9.8)](https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd)** — Disclosed Dec 16, 2026 by Cisco PSIRT. Unauthenticated RCE on VPN web server (DTLS enabled by default). Active exploitation confirmed since Nov 2026. Edge device/VPN initial-access axis. 2 independent vendor sources (Cisco, Rapid7); watch for secondary researcher analysis before seed promotion.
 
 - **[TeamCity CVE-2026-136858](https://www.action1.com/vulnerabilities/cve-2026-136858/)** — Agent authentication bypass enabling hijacking of build agents, credential theft, and supply-chain attack via artifact modification. Active exploitation confirmed December 2026. CI/CD infrastructure axis.
 
-- **[NemesIIS CVE-2026-142748](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now)** — ASP.NET pre-auth RCE (CVSS 9.8) enabling arbitrary code execution. Confirmed active exploitation by UK NCSC and CISA KEV (Dec 9). Web/application axis.
+- **[NemesIIS CVE-2026-142748](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now)** — ASP.NET pre-auth RCE (CVSS 9.8) enabling arbitrary code execution. Confirmed active exploitation by Rapid7, Qualys, CrowdStrike. Web/application axis.
 
 - **[Exchange OWA CVE-2026-145693](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693)** — XSS zero-day enabling unauthenticated session hijacking and email theft. Active exploitation confirmed December 2026. No permanent patch available.
 
-- **Coverage status** — WebSearch 6/6 lanes all productive (100% hit rate). CISA KEV accessible (Dec 16-17 additions visible). NVD degraded (parameter issue persists). Primary blogs 10/13 accessible, no new on-axis posts since Dec 7. Activity: QUIET (quiet continuation day 34).
+- **[Microsoft Patch Tuesday December 2026 (1323 CVEs)](https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693)** — 102 Critical, 4 zero-days with 2 exploited in the wild. Multi-vendor tracking. Affects all Microsoft ecosystem deployments.
+
+- **Coverage status** — WebSearch/Tavily 6/6 lanes all productive (100% hit rate). CISA KEV accessible. NVD degraded (parameter issue persists). Primary blogs 10/13 accessible, no new on-axis posts since Dec 7. Activity: QUIET (quiet continuation day 35).
 
 ---
 
@@ -82,5 +84,5 @@ Unverified or single-vendor signals awaiting independent corroboration: [observa
 
 ---
 
-**Navigation:** [TRENDS.md](TRENDS.md) · [Daily reports](reports/) · [Latest daily report](reports/2026-12-17.md) · [Weekly reports](reports/weekly/)  
+**Navigation:** [TRENDS.md](TRENDS.md) · [Daily reports](reports/) · [Latest daily report](reports/2026-12-19.md) · [Weekly reports](reports/weekly/)  
 **Coverage:** [Source registry](SOURCES.md) · [Activity log](logs/source_rotation.md) · [Calibration log](logs/calibration.md)
