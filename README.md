@@ -3,28 +3,28 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-19
+**Last updated:** 2026-12-20
 
 ![trends](https://img.shields.io/badge/trends-13-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-44-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--19-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-47-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--20-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-19 / quiet day 35)
+## Since last scan (2026-12-20 / day 36 activity surge)
 
-- **NEW: [CVE-2026-131524 (Cisco ASA/FTD Critical RCE, CVSS 9.8)](https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd)** — Disclosed Dec 16, 2026 by Cisco PSIRT. Unauthenticated RCE on VPN web server (DTLS enabled by default). Active exploitation confirmed since Nov 2026. Edge device/VPN initial-access axis. 2 independent vendor sources (Cisco, Rapid7); watch for secondary researcher analysis before seed promotion.
+- **NEW: [CVE-2026-147577 (Fortinet FortiManager/FortiAnalyzer Auth Bypass, CVSS 9.6)](https://github.com/Fland0ru/CVE-2026-147577-Exploit)** — Exploited in-the-wild, CISA KEV Dec 10, 2026. Unauthenticated RCE on admin interface (versions 7.6.8, 8.0.1-8.0.2; fixed 7.6.9, 8.0.3). 5+ independent vendor sources. Network device / initial-access axis.
 
-- **[TeamCity CVE-2026-136858](https://www.action1.com/vulnerabilities/cve-2026-136858/)** — Agent authentication bypass enabling hijacking of build agents, credential theft, and supply-chain attack via artifact modification. Active exploitation confirmed December 2026. CI/CD infrastructure axis.
+- **NEW: [CVE-2026-127507 (Oracle24Shell Oracle Database Pre-auth RCE, CVSS 9.8)](https://escape.tech/blog/oracle24shell-cve-2026-127507)** — NUL byte OOB write in XML DB Authorization header. Affects 19.3-19.32, 21.3-21.24, 23.4.0-23.26.3. 4+ independent vendor sources. Database / infrastructure axis.
 
-- **[NemesIIS CVE-2026-142748](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now)** — ASP.NET pre-auth RCE (CVSS 9.8) enabling arbitrary code execution. Confirmed active exploitation by Rapid7, Qualys, CrowdStrike. Web/application axis.
+- **NEW: [CVE-2026-140097 (Vite Development Server RCE, CVSS 9.1)](https://securityonline.info/cve-2026-140097-vite-dev-server-rce-exploited)** — Active exploitation December 2026, CISA KEV Dec 11. Module injection via __vite-browser-external/__vite-optional-peer-dep; Rust loader + Havoc C2 deployment. 5+ independent vendor sources. Web/development axis.
 
-- **[Exchange OWA CVE-2026-145693](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693)** — XSS zero-day enabling unauthenticated session hijacking and email theft. Active exploitation confirmed December 2026. No permanent patch available.
+- **[NemesIIS CVE-2026-142748](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now)** — ASP.NET pre-auth RCE confirmed active exploitation December 2026. Rapid7, Qualys, CrowdStrike tracking. Remains primary target for red teams.
 
-- **[Microsoft Patch Tuesday December 2026 (1323 CVEs)](https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693)** — 102 Critical, 4 zero-days with 2 exploited in the wild. Multi-vendor tracking. Affects all Microsoft ecosystem deployments.
+- **[TeamCity CVE-2026-136858](https://www.action1.com/vulnerabilities/cve-2026-136858/)** — Agent authentication bypass, active exploitation December 2026. CI/CD infrastructure attack surface.
 
-- **Coverage status** — WebSearch/Tavily 6/6 lanes all productive (100% hit rate). CISA KEV accessible. NVD degraded (parameter issue persists). Primary blogs 10/13 accessible, no new on-axis posts since Dec 7. Activity: QUIET (quiet continuation day 35).
+- **Coverage status** — Tavily 6/6 lanes 100% productive. Primary blogs 10/13 accessible, no new on-axis posts since Dec 7. NVD degraded, GHSA/CISA partial. Activity: NORMAL (3 critical CVEs + existing active exploitation = signal persistence).
 
 ---
 
@@ -80,9 +80,9 @@ Persistent tracking of the offensive-security frontier. Curated for red team ope
 
 ## Watchlist
 
-Unverified or single-vendor signals awaiting independent corroboration: [observation_queue](TRENDS.md#observation_queue) (51 items pending independent researcher analysis). Newest: CVE-2026-123903 (Broadcom VMware vCenter, CVSS 9.8, 7+ vendor coverage, watch for promotion).
+Unverified or single-vendor signals awaiting independent corroboration: [observation_queue](TRENDS.md#observation_queue) (47 items pending independent researcher analysis). Newest: CVE-2026-147577 (Fortinet), CVE-2026-127507 (Oracle), CVE-2026-140097 (Vite) — 3 critical CVEs with multi-vendor coverage.
 
 ---
 
-**Navigation:** [TRENDS.md](TRENDS.md) · [Daily reports](reports/) · [Latest daily report](reports/2026-12-19.md) · [Weekly reports](reports/weekly/)  
+**Navigation:** [TRENDS.md](TRENDS.md) · [Daily reports](reports/) · [Latest daily report](reports/2026-12-20.md) · [Weekly reports](reports/weekly/)  
 **Coverage:** [Source registry](SOURCES.md) · [Activity log](logs/source_rotation.md) · [Calibration log](logs/calibration.md)
