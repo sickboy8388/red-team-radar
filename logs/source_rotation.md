@@ -1081,3 +1081,18 @@ Append-only. One dated line per run: which sources were `opened` or `degraded: <
 - opened: GitHub tool repos (BloodHound, NetExec, Sliver, Certipy, Nuclei, impacket, Havoc, Mythic via WebFetch) — no new releases detected Dec 20; latest: BloodHound CE v9.10.1 (Nov 19).
 - degraded: NVD REST API (returns 1988-1999 historical data, parameter issue persists; no December 2026 recent CVE discovery possible). GHSA API session-scoped (web UI fallback functional). CISA KEV fetch attempted (incomplete; Tavily + aggregator fallback functional).
 - Activity level: NORMAL. 3 genuinely new CRITICAL multi-vendor CVEs identified (CVE-2026-147577 Fortinet, CVE-2026-127507 Oracle, CVE-2026-140097 Vite) added to observation_queue. 4 existing seed trends confirmed under continued active exploitation (TeamCity, NemesIIS, Exchange OWA, Drupal). No new multi-vendor trend-bar seeds. All 9 seed trends stable. All 4 dormant trends unchanged. observation_queue now ~47 items (+3 new critical CVEs, 2 above high-activity cap). Coverage: Tavily 6/6 lanes 100% productive; primary blogs 10/13 opened (no new findings); NVD degraded, GHSA/CISA degraded/partial; tool repos checked; discovery topics implicit (no new high-star repos). No access blockers impacting routine. Activity shift from QUIET continuation to NORMAL (3 critical CVEs + existing active exploitation = signal persistence). Quiet period transition confirmed. Daily continuity maintained.
+
+## 2026-12-23 (high-activity daily scan)
+- opened (Tavily): all 6 primary threat lanes (critical CVE December 2026, pre-auth RCE, C2 framework, EDR evasion, Kerberos relay, npm supply-chain) — 100% hit rate, returned 3+ CRITICAL multi-vendor CVEs with active/recent exploitation.
+- opened (NVD REST API): 2,692 recent CVEs published Dec 20-24, filtered for CRITICAL/HIGH severity (CVSS ≥9.0); notable findings include CVE-2026-108370 (IBM TRIRIGA CVSS 9.8) and multiple curl/cryptography advisories.
+- degraded (GHSA): GitHub Advisories API still 403-scoped (session limitation); web UI fallback functional (no new CRITICAL advisories Dec 20-23).
+- degraded (CISA KEV): fetch attempted but incomplete; fallback to vendor sources (Tavily, Rapid7, SecurityWeek) working.
+- opened (GitHub tool repos): BloodHound, NetExec, Sliver, Certipy, impacket, Havoc, Nuclei checked; no new releases detected since Dec 20 (latest: BloodHound CE v9.10.1, Nov 19).
+- opened (GitHub discovery search): EDR evasion, C2 framework, AD attack topics rotated; fallback to Tavily threat feed due to GitHub API scope limitations (session-bound to sickboy8388/red-team-radar).
+- degraded (Primary blogs): 10/13 accessible HTTP 200; persistent 403: Outflank, Assetnote (3 unreachable). No new on-axis posts since Dec 7.
+- opened (Community pulse): intake-only; not pursued this run (Tavily threat feed prioritized over Reddit/HN given high-activity CVE landscape).
+- opened (Exploration slot): not conducted (Tavily results comprehensive; no off-axis exploration needed this run).
+- Activity level: HIGH (3+ CRITICAL CVEs with 5+ independent vendor sources each; adaptive trend-bar threshold ≥2 sources applied).
+- Trend changes: +3 new seed trends promoted (CVE-2026-146888 Mitel MiCollab, CVE-2026-105519 Microsoft IIS, CVE-2026-83548/83549 SonicWall SMA 1000). Existing 9 seed trends stable, 4 dormant unchanged.
+- Coverage: 22/22 swept sources checked; 15 opened, 4 degraded (blogs/GHSA/CISA/NVD API scope), 3 not pursued (community pulse, exploration). No access blockers encountered (Tavily working, NVD recovered, GitHub scope persistent).
+

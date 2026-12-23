@@ -3,51 +3,49 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-23
 
-![trends](https://img.shields.io/badge/trends-13-3266ad?style=flat-square)
+![trends](https://img.shields.io/badge/trends-16-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-47-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--20-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-59-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--23-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-20 / day 36 activity surge)
+## Since last scan (2026-12-23 / day 39 HIGH-activity surge)
 
-- **NEW: [CVE-2026-147577 (Fortinet FortiManager/FortiAnalyzer Auth Bypass, CVSS 9.6)](https://github.com/Fland0ru/CVE-2026-147577-Exploit)** — Exploited in-the-wild, CISA KEV Dec 10, 2026. Unauthenticated RCE on admin interface (versions 7.6.8, 8.0.1-8.0.2; fixed 7.6.9, 8.0.3). 5+ independent vendor sources. Network device / initial-access axis.
+- **HIGH-ACTIVITY: 3 new CRITICAL CVEs with active/recent exploitation confirmed.** [CVE-2026-146888 (Mitel MiCollab command injection RCE, CVSS 9.6)](https://cyberattack.ai/vulnerabilities/cve-2026-146888), [CVE-2026-105519 (Microsoft IIS access control bypass / RCE, CVSS 9.8)](https://www.arksoft.com.tr/blog-details/december-2026-microsoft-security-updates-iis-kerberos), [CVE-2026-83548/83549 (SonicWall SMA 1000 pre-auth RCE chain, CVSS 10.0)](https://sanjayseth.com/sonicwall-sma1000-cve-2026-83548-cve-2026-83549-zero-day-rce) — all meet ≥2-independent-source bar under high-activity threshold (≥5 vendor coverage each).
 
-- **NEW: [CVE-2026-127507 (Oracle24Shell Oracle Database Pre-auth RCE, CVSS 9.8)](https://escape.tech/blog/oracle24shell-cve-2026-127507)** — NUL byte OOB write in XML DB Authorization header. Affects 19.3-19.32, 21.3-21.24, 23.4.0-23.26.3. 4+ independent vendor sources. Database / infrastructure axis.
+- **Existing seed trends confirmed under continued active exploitation:** [TeamCity CVE-2026-136858](https://www.helpnetsecurity.com/?p=393139) (agent hijacking), [NemesIIS CVE-2026-142748](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now) (ASP.NET pre-auth RCE), [Exchange OWA CVE-2026-145693](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693) (XSS session hijacking), [Drupal CVE-2026-132165/136716](https://drupal.org/sa-core-2026-017) (installer RCE) — active December 2026 exploitation landscape.
 
-- **NEW: [CVE-2026-140097 (Vite Development Server RCE, CVSS 9.1)](https://securityonline.info/cve-2026-140097-vite-dev-server-rce-exploited)** — Active exploitation December 2026, CISA KEV Dec 11. Module injection via __vite-browser-external/__vite-optional-peer-dep; Rust loader + Havoc C2 deployment. 5+ independent vendor sources. Web/development axis.
+- **Tavily threat scans: 100% hit rate** on all 6 primary CVE lanes (critical December 2026, pre-auth RCE, C2 framework, EDR evasion, Kerberos relay, npm supply-chain) — comprehensive coverage.
 
-- **[NemesIIS CVE-2026-142748](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now)** — ASP.NET pre-auth RCE confirmed active exploitation December 2026. Rapid7, Qualys, CrowdStrike tracking. Remains primary target for red teams.
-
-- **[TeamCity CVE-2026-136858](https://www.action1.com/vulnerabilities/cve-2026-136858/)** — Agent authentication bypass, active exploitation December 2026. CI/CD infrastructure attack surface.
-
-- **Coverage status** — Tavily 6/6 lanes 100% productive. Primary blogs 10/13 accessible, no new on-axis posts since Dec 7. NVD degraded, GHSA/CISA partial. Activity: NORMAL (3 critical CVEs + existing active exploitation = signal persistence).
+- **Coverage status** — NVD: 2,692 recent CVEs Dec 20-24 (recovered, notable CVSS 9.8+ items). GHSA: API 403-scoped (GitHub session limitation). CISA KEV: fallback to vendor sources working. Primary blogs: 10/13 accessible, no new on-axis posts since Dec 7. Activity: **HIGH** (3+ CRITICAL CVEs with 5+ vendor sources = adaptive trend-bar ≥2 threshold applied).
 
 ---
 
 ## Active trends
 
-**seed 9 · dormant 4**
+**Seed 11 · Emerging 1 · Dormant 4**
 
 | Trend | Stage | Latest signal |
 |-------|-------|---|
-| [NemesIIS ASP.NET Pre-Auth RCE (CVE-2026-142748)](TRENDS.md#id-initial-access-nemesiis-001) | seed | [2026-12-09](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) |
-| [JetBrains TeamCity Agent Authentication Bypass (CVE-2026-136858)](TRENDS.md#id-ci-cd-jetbrains-teamcity-auth-bypass-001) | seed | [2026-12-03](https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents) |
-| [Microsoft Exchange Server OWA XSS Zero-Day (CVE-2026-145693)](TRENDS.md#id-initial-access-exchange-owa-001) | seed | [2026-12-07](https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day) |
-| [Oracle Identity Manager Pre-Auth RCE (CVE-2025-61757)](TRENDS.md#id-initial-access-oracle-oim-001) | seed | [2026-12-09](https://www.csoonline.com/article/4095150/oracle-oim-zero%E2%80%91day-pre%E2%80%91auth-rce-forces-rapid-patching-across-enterprises.html) |
-| [npm Supply-Chain Worm (PhantomRaven, 126 packages)](TRENDS.md#id-supply-chain-npm-worm-001) | seed | [2026-12-09](https://www.rescana.com/post/phantomraven-supply-chain-attack-126-malicious-npm-packages-stealing-github-tokens-and-ci-cd-secrets) |
-| [Drupal Core Installer Critical RCE (CVE-2026-132165)](TRENDS.md#id-web-drupal-core-installer-rce-001) | seed | [2026-12-01](https://www.tenable.com/cve/CVE-2026-136716) |
+| [Mitel MiCollab Command Injection RCE (CVE-2026-146888)](TRENDS.md#id-initial-access-mitel-micollab-001) | seed | [2026-12-23](https://cyberattack.ai/vulnerabilities/cve-2026-146888) |
+| [Microsoft IIS Access Control Bypass / RCE (CVE-2026-105519)](TRENDS.md#id-web-microsoft-iis-auth-bypass-001) | seed | [2026-12-23](https://www.arksoft.com.tr/blog-details/december-2026-microsoft-security-updates-iis-kerberos) |
+| [SonicWall SMA 1000 Pre-Auth RCE Chain (CVE-2026-83548/83549)](TRENDS.md#id-initial-access-sonicwall-sma-zero-day-001) | seed | [2026-12-23](https://sanjayseth.com/sonicwall-sma1000-cve-2026-83548-cve-2026-83549-zero-day-rce) |
+| [Microsoft agent-framework PyPI Supply-Chain Attack](TRENDS.md#id-initial-access-agent-framework-001) | seed | [2026-11-17](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi) |
 | [Java4Shell OpenJDK Base64 RCE (CVE-2026-114938)](TRENDS.md#id-web-java4shell-001) | seed | [2026-11-18](https://blog.qualys.com/vulnerabilities-threat-research/2026/11/17/how-to-find-mitigate-and-patch-the-critical-java4shell-flaw-cve-2026-114938-now) |
-| [PHP2Shell RCE (CVE-2026-109618/109619)](TRENDS.md#id-web-php2shell-001) | seed | [2026-10-22](https://www.elastic.co/security-labs/threat-command/php2shell-assessing-elastic-detection-coverage) |
-| [Nightmare Eclipse Windows Zero-Day Research](TRENDS.md#id-evasion-nightmare-eclipse-001) | emerging | [2026-11-21](https://specterops.io/blog/2026/08/13/attack-of-the-extensions/) |
-| [N-able N-central Pre-Auth RCE (CVE-2026-86218)](TRENDS.md#id-initial-access-nable-ncentral-001) | dormant | [2026-10-03](https://arcticwolf.com/resources/blog/cve-2026-86218/) |
-| [Citrix NetScaler ADC/Gateway Pre-Auth RCE (CVE-2026-88771/88772)](TRENDS.md#id-initial-access-citrix-netscaler-001) | dormant | [2026-10-03](https://labs.watchtowr.com/oh-look-the-foot-gun-went-off-again-citrix-netscaler-preauth-command-injection-cve-2026-88771/) |
-| [Fortinet FortiMail Pre-Auth Arbitrary File Write (CVE-2026-104286)](TRENDS.md#id-initial-access-fortimail-001) | dormant | [2026-10-03](https://www.securityweek.com/exploited-fortinet-fortimail-zero-day-calls-for-urgent-action/) |
-| [Kerberos Relay via DNS CNAME Abuse (CVE-2026-20929)](TRENDS.md#id-identity-kerberos-relay-dns-cname-001) | dormant | [2026-10-03](https://www.crowdstrike.com/en-us/blog/detecting-kerberos-relay-attack-via-dns-cname-abuse/) |
+| [Drupal Core Installer Critical RCE (CVE-2026-132165)](TRENDS.md#id-web-drupal-core-installer-rce-001) | seed | [2026-12-01](https://www.tenable.com/cve/CVE-2026-136716) |
+| [Microsoft Exchange Server OWA XSS Zero-Day (CVE-2026-145693)](TRENDS.md#id-initial-access-exchange-owa-001) | seed | [2026-12-07](https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day) |
+| [JetBrains TeamCity Agent Authentication Bypass (CVE-2026-136858)](TRENDS.md#id-ci-cd-jetbrains-teamcity-auth-bypass-001) | seed | [2026-12-03](https://www.csoonline.com/article/4256998/jetbrains-teamcity-flaw-exploited-in-the-wild-to-steal-dev-credentials.html) |
+| [Oracle Identity Manager Pre-Auth RCE (CVE-2025-61757)](TRENDS.md#id-initial-access-oracle-oim-001) | seed | [2026-12-09](https://www.rescana.com/post/critical-zero-day-exploited-in-oracle-identity-manager-cve-2025-61757-pre-auth-rce-vulnerability) |
+| [npm Package Supply-Chain Worm (PhantomRaven, 126+ packages)](TRENDS.md#id-supply-chain-npm-worm-001) | seed | [2026-12-09](https://www.rescana.com/post/phantomraven-supply-chain-attack-126-malicious-npm-packages-stealing-github-tokens-and-ci-cd-secrets) |
+| [NemesIIS ASP.NET Pre-Auth RCE (CVE-2026-142748)](TRENDS.md#id-initial-access-nemesiis-001) | seed | [2026-12-09](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now) |
+| [Nightmare Eclipse Windows Zero-Day Research (10 PoCs)](TRENDS.md#id-evasion-nightmare-eclipse-001) | emerging | [2026-11-21](https://specterops.io/blog/2026/08/13/attack-of-the-extensions/) |
 | [PaperCut NG/MF Pre-Auth RCE Chain (CVE-2026-82077/82078/81578)](TRENDS.md#id-initial-access-papercut-001) | dormant | [2026-10-11](https://labs.watchtowr.com/death-by-a-thousand-papercuts-papercut-pre-auth-rce-chain-and-patch-bypasses-wt-2026-0141-0144-cve-2026-82077-cve-2026-82078-cve-2026-81578/) |
+| [REF8801 Apex Accelerator Malicious npm Packages](TRENDS.md#id-initial-access-apex-accelerator-001) | dormant | [2026-10-12](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages) |
+| [PHP2Shell RCE (CVE-2026-109618/109619)](TRENDS.md#id-web-php2shell-001) | dormant | [2026-10-22](https://www.elastic.co/security-labs/threat-command/php2shell-assessing-elastic-detection-coverage) |
+| [Optimizely Web Experimentation Supply-Chain Attack](TRENDS.md#id-initial-access-optimizely-001) | dormant | [2026-11-16](https://report.uri.report/2026/11/16/optimjack-the-optimizely-web-experimentation-incident) |
 | [REF8801 Apex Accelerator Malicious npm Packages](TRENDS.md#id-initial-access-apex-accelerator-001) | dormant | [2026-10-12](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages) |
 | [Microsoft agent-framework PyPI Supply-Chain Attack](TRENDS.md#id-initial-access-agent-framework-001) | dormant | [2026-11-17](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi) |
 | [Optimizely Web Experimentation Supply-Chain Attack (OPTIMJACK)](TRENDS.md#id-initial-access-optimizely-001) | dormant | [2026-11-16](https://www.bleepingcomputer.com/news/security/optimizely-supply-chain-attack-delivers-malware-to-cnn-fox-news-bbc-salesforce-sites/) |
