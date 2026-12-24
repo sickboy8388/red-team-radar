@@ -3,36 +3,39 @@
 Persistent tracking of the offensive-security frontier. Curated for red team operators: active exploits, C2/evasion research, identity attacks, supply-chain threats, and exploitable CVEs with real offensive relevance.
 
 **Permalink:** [TRENDS.md](TRENDS.md) (single source of truth)  
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-24
 
-![trends](https://img.shields.io/badge/trends-16-3266ad?style=flat-square)
+![trends](https://img.shields.io/badge/trends-17-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-59-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--23-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-61-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--24-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-23 / day 39 HIGH-activity surge)
+## Since last scan (2026-12-24 / day 40 NORMAL continuation)
 
-- **HIGH-ACTIVITY: 3 new CRITICAL CVEs with active/recent exploitation confirmed.** [CVE-2026-146888 (Mitel MiCollab command injection RCE, CVSS 9.6)](https://cyberattack.ai/vulnerabilities/cve-2026-146888), [CVE-2026-105519 (Microsoft IIS access control bypass / RCE, CVSS 9.8)](https://www.arksoft.com.tr/blog-details/december-2026-microsoft-security-updates-iis-kerberos), [CVE-2026-83548/83549 (SonicWall SMA 1000 pre-auth RCE chain, CVSS 10.0)](https://sanjayseth.com/sonicwall-sma1000-cve-2026-83548-cve-2026-83549-zero-day-rce) — all meet ≥2-independent-source bar under high-activity threshold (≥5 vendor coverage each).
+- **NEW SEED TREND PROMOTED:** [CVE-2026-147577 (Fortinet FortiManager/FortiAnalyzer authentication bypass RCE, CVSS 9.6)](https://aviatrix.ai/threat-research-center/critical-fortinet-flaw-unauthenticated-code-execution-cve-2026-147577) — exploited in-the-wild December 2026, 5+ vendor sources confirmed, CISA KEV Dec 10 (federal deadline Dec 13). Network infrastructure/management-platform axis.
 
-- **Existing seed trends confirmed under continued active exploitation:** [TeamCity CVE-2026-136858](https://www.helpnetsecurity.com/?p=393139) (agent hijacking), [NemesIIS CVE-2026-142748](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now) (ASP.NET pre-auth RCE), [Exchange OWA CVE-2026-145693](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693) (XSS session hijacking), [Drupal CVE-2026-132165/136716](https://drupal.org/sa-core-2026-017) (installer RCE) — active December 2026 exploitation landscape.
+- **New CRITICAL CVE discoveries:** [CVE-2026-88771/88772 (Citrix NetScaler twin pre-auth RCE, CVSS 9.5 each)](https://www.cybernewsai.com/blog/citrix-netscaler-twin-zero-days-cve-2026-88771-cve-2026-88772) — unauthenticated arbitrary code execution on network appliances. Awaiting tertiary researcher confirmation for seed promotion.
 
-- **Tavily threat scans: 100% hit rate** on all 6 primary CVE lanes (critical December 2026, pre-auth RCE, C2 framework, EDR evasion, Kerberos relay, npm supply-chain) — comprehensive coverage.
+- **New evasion technique:** [RingReaper Linux EDR bypass](https://cybersecuritynews.com/ringreaper-edr-evasion) — exploits io_uring kernel feature for asynchronous I/O operations, bypasses traditional syscall-based EDR monitoring.
 
-- **Coverage status** — NVD: 2,692 recent CVEs Dec 20-24 (recovered, notable CVSS 9.8+ items). GHSA: API 403-scoped (GitHub session limitation). CISA KEV: fallback to vendor sources working. Primary blogs: 10/13 accessible, no new on-axis posts since Dec 7. Activity: **HIGH** (3+ CRITICAL CVEs with 5+ vendor sources = adaptive trend-bar ≥2 threshold applied).
+- **New npm supply-chain vector:** [binding.gyp attack mechanism](https://threats.wiz.io/all-incidents/bindinggyp-supply-chain-attack-enables-cicd-worm-propagation-across-npm-packages) — node-gyp build-time code execution bypass maintains malicious versions during package installation.
+
+- **Existing trends confirmed active:** [Mitel MiCollab](https://cyberattack.ai/vulnerabilities/cve-2026-146888), [Microsoft IIS](https://www.arksoft.com.tr/blog-details/december-2026-microsoft-security-updates-iis-kerberos), [SonicWall SMA](https://sanjayseth.com/sonicwall-sma1000-cve-2026-83548-cve-2026-83549-zero-day-rce), [NemesIIS](https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now), [Exchange OWA](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693), [Drupal](https://drupal.org/sa-core-2026-017), [TeamCity](https://www.helpnetsecurity.com/?p=393139) — all under continued December 2026 exploitation.
 
 ---
 
 ## Active trends
 
-**Seed 11 · Emerging 1 · Dormant 4**
+**Seed 12 · Emerging 1 · Dormant 4**
 
 | Trend | Stage | Latest signal |
 |-------|-------|---|
 | [Mitel MiCollab Command Injection RCE (CVE-2026-146888)](TRENDS.md#id-initial-access-mitel-micollab-001) | seed | [2026-12-23](https://cyberattack.ai/vulnerabilities/cve-2026-146888) |
 | [Microsoft IIS Access Control Bypass / RCE (CVE-2026-105519)](TRENDS.md#id-web-microsoft-iis-auth-bypass-001) | seed | [2026-12-23](https://www.arksoft.com.tr/blog-details/december-2026-microsoft-security-updates-iis-kerberos) |
 | [SonicWall SMA 1000 Pre-Auth RCE Chain (CVE-2026-83548/83549)](TRENDS.md#id-initial-access-sonicwall-sma-zero-day-001) | seed | [2026-12-23](https://sanjayseth.com/sonicwall-sma1000-cve-2026-83548-cve-2026-83549-zero-day-rce) |
+| [Fortinet FortiManager/FortiAnalyzer Authentication Bypass RCE (CVE-2026-147577)](TRENDS.md#id-network-device-fortinet-fortimanager-auth-bypass-001) | seed | [2026-12-24](https://aviatrix.ai/threat-research-center/critical-fortinet-flaw-unauthenticated-code-execution-cve-2026-147577) |
 | [Microsoft agent-framework PyPI Supply-Chain Attack](TRENDS.md#id-initial-access-agent-framework-001) | seed | [2026-11-17](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi) |
 | [Java4Shell OpenJDK Base64 RCE (CVE-2026-114938)](TRENDS.md#id-web-java4shell-001) | seed | [2026-11-18](https://blog.qualys.com/vulnerabilities-threat-research/2026/11/17/how-to-find-mitigate-and-patch-the-critical-java4shell-flaw-cve-2026-114938-now) |
 | [Drupal Core Installer Critical RCE (CVE-2026-132165)](TRENDS.md#id-web-drupal-core-installer-rce-001) | seed | [2026-12-01](https://www.tenable.com/cve/CVE-2026-136716) |
