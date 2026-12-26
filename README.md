@@ -1,17 +1,17 @@
 # Red Team Radar
 
-![trends](https://img.shields.io/badge/trends-16-3266ad?style=flat-square)
+![trends](https://img.shields.io/badge/trends-17-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-61-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--25-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-56-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--26-2f9e44?style=flat-square)
 
 Persistent state tracker for the offensive-security frontier — tools, releases, techniques, advisories, and research. Curated for red team operators. **TRENDS.md** is the ledger; README and reports are derived.
 
-## Since last scan (2026-12-24)
+## Since last scan (2026-12-25)
 
-- **QUIET day** (holiday baseline, 2026-12-25) — Tavily 6/6 primary threat lanes completed; no NEW multi-vendor trend-bar findings. All 12 seed trends stable under continued exploitation. → [reports/2026-12-25.md](reports/2026-12-25.md)
-- **Active exploitation confirmed** — 12 seed trends continued under active exploitation through December 2026 (Mitel MiCollab, Microsoft IIS, SonicWall SMA 1000, NemesIIS, Exchange OWA, Drupal, TeamCity, Oracle OIM, Java4Shell, Drupal Core Installer, Optimizely, Fortinet FortiManager).
-- **Observation queue stable** — 56 items; no burndown triggered on quiet day. Watch for secondary researcher analysis on queued CVEs (Citrix NetScaler CVE-2026-88771/88772, Cisco Email CVE-2026-131530, VMware vCenter CVE-2026-123903).
+- **QUIET day** (post-holiday period, 2026-12-26) — WebSearch 6/6 primary threat lanes completed; no NEW multi-vendor trend-bar findings. All 12 seed trends confirmed stable under continued active exploitation. → [reports/2026-12-26.md](reports/2026-12-26.md)
+- **Active exploitation confirmed** — 12 seed trends continued under active exploitation through end-of-year (Mitel MiCollab CVE-2026-146888, Microsoft IIS CVE-2026-105519, SonicWall SMA 1000 CVE-2026-83548/83549, NemesIIS CVE-2026-142748, Exchange OWA CVE-2026-145693, Drupal, TeamCity CVE-2026-136858, Oracle OIM, Java4Shell, Drupal Core Installer, Optimizely, Fortinet FortiManager CVE-2026-147577).
+- **Observation queue stable** — 56 items; no burndown triggered on quiet day. Watch for secondary researcher analysis on queued CVEs and elevated activity expected Dec 27–31 (year-end patch surge window).
 
 ---
 
@@ -65,10 +65,10 @@ Seed 12 · Emerging 0 · Accelerating 0 · Dormant 4
 - **[TRENDS.md](TRENDS.md)** — Authoritative ledger (trends, observation_queue, study_shelf, blockers).
 - **[observation_queue](TRENDS.md#observation_queue)** — Unverified signals awaiting promotion (56 items).
 - **[reports/](reports/)** — Daily & weekly run logs.
-- **[Latest daily](reports/2026-12-25.md)** — 2026-12-25 scan summary.
+- **[Latest daily](reports/2026-12-26.md)** — 2026-12-26 scan summary (post-holiday quiet).
 - **[Blockers](TRENDS.md#blockers)** — Access & infrastructure issues.
 
 ---
 
-*Auto-generated from TRENDS.md. Last scan: 2026-12-25 (QUIET activity baseline).*
+*Auto-generated from TRENDS.md. Last scan: 2026-12-26 (QUIET activity, post-holiday period).*
 
