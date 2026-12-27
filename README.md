@@ -2,16 +2,17 @@
 
 ![trends](https://img.shields.io/badge/trends-17-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-56-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--26-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-60-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--27-2f9e44?style=flat-square)
 
 Persistent state tracker for the offensive-security frontier — tools, releases, techniques, advisories, and research. Curated for red team operators. **TRENDS.md** is the ledger; README and reports are derived.
 
-## Since last scan (2026-12-25)
+## Since last scan (2026-12-26)
 
-- **QUIET day** (post-holiday period, 2026-12-26) — WebSearch 6/6 primary threat lanes completed; no NEW multi-vendor trend-bar findings. All 12 seed trends confirmed stable under continued active exploitation. → [reports/2026-12-26.md](reports/2026-12-26.md)
-- **Active exploitation confirmed** — 12 seed trends continued under active exploitation through end-of-year (Mitel MiCollab CVE-2026-146888, Microsoft IIS CVE-2026-105519, SonicWall SMA 1000 CVE-2026-83548/83549, NemesIIS CVE-2026-142748, Exchange OWA CVE-2026-145693, Drupal, TeamCity CVE-2026-136858, Oracle OIM, Java4Shell, Drupal Core Installer, Optimizely, Fortinet FortiManager CVE-2026-147577).
-- **Observation queue stable** — 56 items; no burndown triggered on quiet day. Watch for secondary researcher analysis on queued CVEs and elevated activity expected Dec 27–31 (year-end patch surge window).
+- **NORMAL activity** (post-holiday period continues, 2026-12-27) — WebSearch 6/6 primary threat lanes completed; 4 NEW unverified findings queued (node-ipc npm, EDRSilencer abuse, C2Looper v2, Oktos agentic C2). All 12 seed trends confirmed stable. → [reports/2026-12-27.md](reports/2026-12-27.md)
+- **Active exploitation confirmed** — 12 seed trends continued under active exploitation through end-of-year (Mitel MiCollab CVE-2026-146888, Microsoft IIS CVE-2026-105519, SonicWall SMA 1000 CVE-2026-83548/83549, NemesIIS CVE-2026-142748, Exchange OWA CVE-2026-145693, Drupal RCE, TeamCity CVE-2026-136858, Oracle OIM, Java4Shell, Drupal Core Installer, Optimizely, Fortinet FortiManager CVE-2026-147577).
+- **Tool releases** — 3 new releases detected: NetExec v1.6.0, Sliver v1.7.9, BloodHound v9.9.2.
+- **Observation queue growing** — 60 items (+4 today); watch for secondary researcher analysis on queued findings. Elevated activity expected Dec 28–31 (year-end patch surge peak).
 
 ---
 
@@ -42,11 +43,11 @@ Seed 12 · Emerging 0 · Accelerating 0 · Dormant 4
 
 ## Tools & releases
 
-- **BloodHound** — [github.com/SpecterOps/BloodHound](https://github.com/SpecterOps/BloodHound) · Latest: v9.10.1 (Nov 19, 2026)
-- **NetExec** — [github.com/Pennyw0rth/NetExec](https://github.com/Pennyw0rth/NetExec)
+- **BloodHound** — [github.com/SpecterOps/BloodHound](https://github.com/SpecterOps/BloodHound) · Latest: v9.9.2 (Dec 27, 2026)
+- **NetExec** — [github.com/Pennyw0rth/NetExec](https://github.com/Pennyw0rth/NetExec) · Latest: v1.6.0 (Dec 27, 2026)
 - **Certipy** — [github.com/ly4k/Certipy](https://github.com/ly4k/Certipy)
 - **Nuclei** — [github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei)
-- **Sliver** — [github.com/BishopFox/sliver](https://github.com/BishopFox/sliver) · Latest: v1.7.8 (Oct 3, 2026)
+- **Sliver** — [github.com/BishopFox/sliver](https://github.com/BishopFox/sliver) · Latest: v1.7.9 (Dec 27, 2026)
 - **Mythic** — [github.com/its-a-feature/Mythic](https://github.com/its-a-feature/Mythic)
 - **impacket** — [github.com/fortra/impacket](https://github.com/fortra/impacket)
 
@@ -63,12 +64,12 @@ Seed 12 · Emerging 0 · Accelerating 0 · Dormant 4
 ## Resources
 
 - **[TRENDS.md](TRENDS.md)** — Authoritative ledger (trends, observation_queue, study_shelf, blockers).
-- **[observation_queue](TRENDS.md#observation_queue)** — Unverified signals awaiting promotion (56 items).
+- **[observation_queue](TRENDS.md#observation_queue)** — Unverified signals awaiting promotion (60 items).
 - **[reports/](reports/)** — Daily & weekly run logs.
-- **[Latest daily](reports/2026-12-26.md)** — 2026-12-26 scan summary (post-holiday quiet).
+- **[Latest daily](reports/2026-12-27.md)** — 2026-12-27 scan summary (normal activity, post-holiday period).
 - **[Blockers](TRENDS.md#blockers)** — Access & infrastructure issues.
 
 ---
 
-*Auto-generated from TRENDS.md. Last scan: 2026-12-26 (QUIET activity, post-holiday period).*
+*Auto-generated from TRENDS.md. Last scan: 2026-12-27 (NORMAL activity, elevated post-holiday period).*
 
