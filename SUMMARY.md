@@ -1,9 +1,11 @@
-# Red Team Radar — 2026-12-27
+# Red Team Radar — 2026-12-28
 
-- **New findings** · [4 observation queue items added](TRENDS.md#observation_queue) — [node-ipc npm compromise](https://www.socket.dev/blog/node-ipc-supply-chain-attack) (undated, 822k downloads), [EDRSilencer abuse](https://cybersecuritynews.com/hackers-abuse-edrsilencer-red-team-tool-to-evade-detection/) (new EDR evasion vector), [C2Looper v2](https://gbhackers.com/c2looper-v2-uses-github/) (Dec 7), [Oktos agentic C2](https://letsdatascience.com/news/oktos-agentic-c2-framework-hits-60-plus-websites-and-payment-gateways) (Dec 16). Awaiting secondary/tertiary verification for trend-bar advancement.
+- **Quiet** · No new trend-bar findings today. [12 existing seed/emerging trends](TRENDS.md#trends) remain stable under continued active exploitation ([TeamCity CVE-2026-136858](https://www.action1.com/vulnerabilities/cve-2026-136858/), [Exchange OWA CVE-2026-145693](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693), [Microsoft IIS CVE-2026-105519](https://www.arksoft.com.tr/blog-details/december-2026-microsoft-security-updates-iis-kerberos) + 9 others).
 
-- **Trend confirmations** · [12 seed trends confirmed exploited](TRENDS.md#trends) — All active under continued exploitation ([Mitel MiCollab CVE-2026-146888](https://cyberattack.ai/vulnerabilities/cve-2026-146888), [Microsoft IIS CVE-2026-105519](https://www.arksoft.com.tr/blog-details/december-2026-microsoft-security-updates-iis-kerberos), [SonicWall SMA CVE-2026-83548/83549](https://sanjayseth.com/sonicwall-sma1000-cve-2026-83548-cve-2026-83549-zero-day-rce) + 9 others).
+- **Mitel variants** · [CISA KEV scanned Dec 18-23](https://www.cisa.gov/known-exploited-vulnerabilities-catalog); 4 related command-injection/SQL-injection CVEs (CVE-2026-155112/155111/155117/146857) logged under existing [Mitel MiCollab seed trend](TRENDS.md#id-initial-access-mitel-micollab-001).
 
-- **Tool releases** · [3 new releases detected](README.md#tools--releases) — [BloodHound v9.9.2](https://github.com/SpecterOps/BloodHound/releases/tag/v9.9.2) (hotfix), [NetExec v1.6.0](https://github.com/Pennyw0rth/NetExec/releases/tag/v1.6.0) (new), [Sliver v1.7.9](https://github.com/BishopFox/sliver/releases/tag/v1.7.9) (new).
+- **New queued** · [ServiceNow AI Platform CVE-2026-138442](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) (unsafe reflection RCE), [Quantum CatDV auth bypass + SQL injection](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) (CVE-2026-156441/156442), Six Apart Movable Type issues — single-vendor confirmation, await secondary analysis.
 
-- **Observation queue** · 60 items (+4 today). Year-end patch surge window (Dec 27–31) activity baseline established; expect elevated release velocity through week-end.
+- **Dormancy archival** · [Optimizely](TRENDS.md#archived) (21-day threshold), [PaperCut](TRENDS.md#archived) (54 days), [Apex Accelerator](TRENDS.md#archived) (54 days) archived post-mortem complete. Post-holiday continuity maintained.
+
+- **Coverage** · 6/6 Tavily threat lanes 100% hit rate; CISA KEV, GHSA, GitHub releases, WebSearch completed. Tool releases: stable (no new Dec 28).
