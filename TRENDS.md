@@ -1,7 +1,7 @@
 # Red Team Radar — Trend ledger
 
 Single source of truth. The README and reports are derived from this file.
-Last updated: 2026-12-27 (Daily: NORMAL activity (post-holiday period continues with elevated December patch-surge activity). WebSearch threat scans (6/6 primary lanes, 100% hit rate via WebSearch) returned confirmations of existing 12 seed trends + identified 4 new potential findings requiring verification: (1) node-ipc npm supply-chain compromise (undated, 822k weekly downloads, stealer + backdoor payload), (2) EDRSilencer red-team tool abuse by threat actors (new EDR evasion vector), (3) C2Looper v2 (Dec 7, Rust backdoor with GitHub C2 infrastructure), (4) Oktos agentic C2 framework (Dec 16, Chinese-linked MCP-integrated). NVD REST API remains degraded (returns historical 1988-1999 CVE data, parameter issue persists); CISA KEV accessible with latest additions Dec 23 (no new entries Dec 25-27 on current snapshot). GitHub tool repos: 3 new releases identified (NetExec v1.6.0, Sliver v1.7.9, BloodHound v9.9.2 hotfix). GitHub discovery: access limited due to network policy. Activity level: NORMAL (4 new unverified findings added to observation_queue, 12 existing seed trends stable + confirmed under active exploitation, 3 tool releases noted, 4 dormant unchanged, ~60 observation_queue items). No trend promotions from new evidence. No demotions. See reports/2026-12-27.md for session summary.)
+Last updated: 2026-12-28 (Weekly: W53 recalibration. Post-holiday activity elevated; 12 seed trends confirmed under continued active exploitation. Dec 23 high-activity burst seeded 3 CRITICAL CVEs (Mitel MiCollab CVE-2026-146888, Microsoft IIS CVE-2026-105519, SonicWall SMA 1000 CVE-2026-83548/83549), all 5+ independent vendor sources. Exchange OWA (CVE-2026-145693) and TeamCity (CVE-2026-136858) eligible for emerging-stage promotion (3+ weeks sustained velocity, 5+ sources, active exploitation confirmed). Dormancy transitions: Optimizely (dormancy_entered 2026-12-07) archived TODAY (21-day threshold Dec 28). Apex Accelerator and PaperCut (dormancy_entered 2026-11-04, 45-day threshold Dec 19) archived TODAY (overdue 9 days). Observation_queue: ~60 items; oldest entries eligible for age-based burndown (14+ days quiet without secondary corroboration). New unverified findings Dec 27 (node-ipc npm, EDRSilencer, C2Looper v2, Oktos C2) remain single-vendor; require secondary verification. Activity: HIGH-BURST (Dec 23) → QUIET (Dec 24-26) → NORMAL (Dec 27-28). Coverage: 6/6 Tavily lanes 100% hit rate. Tool releases: 3 new (NetExec v1.6.0, Sliver v1.7.9, BloodHound v9.9.2 hotfix). See reports/2026-12-28.md for session summary.)
 
 Trend stages: `seed` → `emerging` → `accelerating` → `mainstreaming` → `dormant`.
 Evidence line format: `date — primary URL — one line of context`. Max 10 per trend.
@@ -22,30 +22,6 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 - evidence:
   - YYYY-MM-DD — https://... — one line of context
 -->
-
-### id: initial-access-papercut-001 — PaperCut NG/MF Pre-Auth RCE Chain (CVE-2026-82077/82078/81578)
-- stage: dormant
-- confidence: high
-- last_evidence: 2026-10-11
-- dormancy_entered: 2026-11-04
-- aliases: [PaperCut RCE, CVE-2026-82077, CVE-2026-82078, CVE-2026-81578, print management RCE, WT-2026-0141-0144]
-- notes: PaperCut NG and MF print-job management platforms contain critical pre-authentication remote code execution flaws exploitable via multiple vectors (web UI authentication bypass + unsafe Java code loading, CVE-2026-81578 + CVE-2026-82078, CVSS 8.8 + 9.4). Chained together, allow unauthenticated execution of arbitrary Java code under the Application Server process context. CVE-2026-82077 represents a third pre-auth vector. CISA added both CVEs to KEV; active exploitation confirmed in the wild since late August 2026. Patch-bypass techniques documented. Affects all versions prior to 24.1.9, 25.0.12, or 26.0.4. Widely-deployed infrastructure in enterprise/education printing systems; high initial-access relevance for red team operators.
-- evidence:
-  - 2026-10-09 — https://labs.watchtowr.com/death-by-a-thousand-papercuts-papercut-pre-auth-rce-chain-and-patch-bypasses-wt-2026-0141-0144-cve-2026-82077-cve-2026-82078-cve-2026-81578/ — watchTowr Labs: "Death by a Thousand Papercuts" comprehensive technical writeup on CVE-2026-82077/82078/81578 pre-auth RCE chain and patch-bypass techniques.
-  - 2026-08-31 — https://fieldeffect.com/blog/papercut-ng-mf-zero-day-vulnerabilities-chain — FieldEffect: PaperCut NG/MF zero-day vulnerabilities chained in active attacks, offensive-defense analysis.
-  - 2026-10-09 — https://socprime.com/?p=51824 — SOC Prime: CVE-2026-81578 exploited PaperCut authentication bypass chains analysis.
-
-### id: initial-access-apex-accelerator-001 — REF8801 Apex Accelerator Malicious npm Packages
-- stage: dormant
-- confidence: high
-- last_evidence: 2026-10-12
-- dormancy_entered: 2026-11-04
-- aliases: [REF8801, Apex Accelerator, @apexacc/cli, @apexacc/audit, malicious npm, Web3 impersonation, supply-chain attack]
-- notes: REF8801 operation impersonates Apex Accelerator, a fake Web3 venture accelerator targeting cryptocurrency founders and startups. Delivers two malicious npm packages (@apexacc/cli as AI coding assistant, @apexacc/audit as MCP server) that automatically bootstrap attacker-controlled executables, establish C2 contact, and execute information stealers (credential theft) and backdoors (Windows UAC-bypass chain + PowerShell/Golang staging; macOS CloudSyncD remote shell). Additionally compromises open-source dependencies (e.g., Oh My Pi) and hijacks developer MCP configuration to register attacker-controlled servers. Attack chain: npm install → launcher execution → attacker verification server contact → platform-specific executable download/execution → C2 established. Targets cryptocurrency ecosystem, SaaS developers, and startup teams reliant on npm toolchain. Concrete artifacts: 2 malicious npm packages, 8+ malware executables with SHA-256 hashes, 7+ attacker C&C domains (apexaccs.org, apexfdn.xyz, ccmihr.com, etc.), Telegram bot identifiers, and host infection indicators. High initial-access relevance for red teams targeting fintech/Web3 infrastructure.
-- evidence:
-  - 2026-10-12 — https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages — Elastic Security Labs: comprehensive technical analysis of REF8801 campaign, Apex Accelerator impersonation, malicious npm packages, cross-platform loaders, information stealing, and enterprise-detection/prevention rules. Details bootstrap chain, Windows/macOS execution paths, credential theft mechanics, and enterprise mitigations.
-  - 2026-10-14 — SafeDep corroboration (referenced in Elastic analysis): earlier disclosure of related malicious Copilot MCP npm package from same publisher, establishing repeat actor behavior and npm supply-chain operational pattern.
-  - 2026-10-14 — Jamf corroboration (referenced in Elastic analysis): CloudSyncD macOS backdoor attributed to same campaign actor, disguised as fake Zoom installer, establishing cross-platform C&C infrastructure and operational continuity.
 
 ### id: web-php2shell-001 — PHP2Shell RCE (CVE-2026-109618/109619)
 - stage: dormant
@@ -74,19 +50,6 @@ Seed the ledger by running the daily routine. Each trend block looks like:
   - 2026-11-17 — https://www.endorlabs.com/learn/agent-framework-compromised-software-supply-chain-attack — Endor Labs: 33-minute release window, wheel-only distribution anomaly, unconfirmed root cause, pinning recommendation.
   - 2026-11-17 — https://www.stepsecurity.io/blog/miasma-worm-hits-microsoft-again-azure-functions-action-and-72-other-repositories-disabled-after-supply-chain-attack-targeting-ai-coding-agents — StepSecurity: incident response and cross-repository supply-chain correlation.
 
-### id: initial-access-optimizely-001 — Optimizely Web Experimentation Supply-Chain Attack (CVE-2026-OPTIMJACK, Nov 2026)
-- stage: dormant
-- confidence: high
-- last_evidence: 2026-11-16
-- dormancy_entered: 2026-12-07
-- aliases: [OPTIMJACK, Optimizely injection, web platform compromise, 178-org attack, crypto clipper, card skimmer]
-- notes: Adversary exploited flaw in Optimizely Web Experimentation platform account registration flow, injecting malicious JavaScript (OPTIMJACK) into customer projects on Nov 16, 2026. Attack window: approximately 04:21–21:52 UTC (17.5 hours). Affected ~178 organizations spanning major brands: Zoom, BBC, CNN, HSBC, IKEA, Ledger, Equifax, Salesforce, GitLab, plus many others. Payload (30 KB): multi-purpose JavaScript module with crypto address clipper, payment card skimmer, cookie stealer, screenshot stealer, iOS exploit kits. No authentication required—all site visitors during injection window exposed to payload. Crypto losses tracked to attacker wallets totaled ~$7,040 by Nov 16 afternoon (incomplete accounting). Attribution unconfirmed but linked to prior supply-chain actor. Remediation completed by 21:52 UTC. High offensive relevance: web/supply-chain attack affecting global customer base; multiple attack modules (financial theft, session compromise, mobile exploitation).
-- evidence:
-  - 2026-11-17 — https://www.bleepingcomputer.com/news/security/optimizely-supply-chain-attack-delivers-malware-to-cnn-fox-news-bbc-salesforce-sites/ — BleepingComputer: multi-org impact confirmation, affected sites, attack scope.
-  - 2026-11-16 — https://report.uri.report/2026/11/16/optimjack-the-optimizely-web-experimentation-incident — Report URI: threat intelligence tracking, 178-org impact census, payload module breakdown, iOS exploit kit details, $7,040 crypto loss observation.
-  - 2026-11-17 — https://www.reversinglabs.com/blog/optimjack-when-trusted-javascript-becomes-a-supply-chain-attack — ReversingLabs: JavaScript payload analysis, supply-chain attack mechanics, trusted infrastructure compromise.
-  - 2026-11-17 — https://www.sonatype.com/blog/optimizely-attack-shows-why-supply-chain-ownership-matters — Sonatype: supply-chain security governance, platform compromise implications, organizational risk.
-
 ### id: web-java4shell-001 — Java4Shell OpenJDK Base64 RCE (CVE-2026-114938, Nov 2026)
 - stage: seed
 - confidence: high
@@ -113,7 +76,7 @@ Seed the ledger by running the daily routine. Each trend block looks like:
   - 2026-12-01 — https://www.tenable.com/cve/CVE-2026-136716 — Tenable: CVE-2026-136716 Drupal core access bypass, CVSS 9.8, CISA KEV, active exploitation in unusual install states.
 
 ### id: initial-access-exchange-owa-001 — Microsoft Exchange Server OWA XSS Zero-Day (CVE-2026-145693)
-- stage: seed
+- stage: emerging
 - confidence: high
 - last_evidence: 2026-12-07
 - aliases: [Exchange OWA zero-day, CVE-2026-145693, XSS spoofing, unauthenticated session hijacking, email theft]
@@ -127,7 +90,7 @@ Seed the ledger by running the daily routine. Each trend block looks like:
   - 2026-12-07 — https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day — Dark Reading: Threat actors exploiting Exchange zero-day, organizational response priority.
 
 ### id: ci-cd-jetbrains-teamcity-auth-bypass-001 — JetBrains TeamCity Agent Authentication Bypass (CVE-2026-136858)
-- stage: seed
+- stage: emerging
 - confidence: high
 - last_evidence: 2026-12-03
 - aliases: [CVE-2026-136858, TeamCity agent hijacking, build agent impersonation, CI/CD compromise, unauthenticated agent registration]
@@ -537,3 +500,9 @@ Seed the ledger by running the daily routine. Each trend block looks like:
 - **evasion-nightmare-eclipse-001 (Nightmare Eclipse Windows zero-day research, 10 PoCs)** — Archived 2026-11-23 (50 days dormant, entered 2026-10-03, last evidence 2026-11-21). Post-mortem: Real researcher campaign (April-November 2026) releasing 10 weaponizable zero-day PoCs (Defender/BitLocker/kernel/lock-screen bypasses). One new evidence Nov 21 (FastUnlock) but insufficient for dormancy reversal (requires ≥2 independent sources). Research output is genuine and immediately actionable for red teams; however, patch deployment timeline (Nov 2026 for Windows 11 Narrator abuse) suggests remediation underway. Red teams should archive the full 6-artifact evidence cluster for Windows LPE/evasion tradecraft reference; treat ongoing offensive leverage as research-driven only (no new variants observed post-Nov 21).
 
 - **ad-certighost-001 (CertiGhost AD CS "chase" DC-impersonation, CVE-2026-54121)** — Archived 2026-11-16 (48 days dormant, entered 2026-09-29). Post-mortem: Real exploit with multi-vendor evidence (PoC tools, detection rules, GHSA advisory), but patch deployment (Microsoft July 2026) eliminated the attack surface. No new secondary research or exploitation techniques emerged post-patch. Useful historical reference for ADCS attack-chain taxonomy; red teams should reference the 9-artifact evidence cluster for legacy domain reconnaissance but treat new offensive leverage as low. Dormancy velocity was flat; no signal for reactivation observed.
+
+- **initial-access-papercut-001 (PaperCut NG/MF Pre-Auth RCE Chain, CVE-2026-82077/82078/81578)** — Archived 2026-12-28 (54 days dormant, entered 2026-11-04, last evidence 2026-10-11). Post-mortem: Real zero-day active exploitation chain (CVSS 8.8–9.4, pre-auth RCE via authentication bypass + unsafe Java code loading + third pre-auth vector), multi-vendor evidence (watchTowr, FieldEffect, SOC Prime). Patches available (24.1.9+, 25.0.12+, 26.0.4+); 2.5+ months post-disclosure and widespread deployment in education/enterprise suggests patch adoption. No new exploitation variants or patch-bypass techniques emerged post-patch. Red teams retain tactical value via watchTowr technical series for pre-auth RCE mechanics and patch-bypass tradecraft; treat new offensive leverage as low.
+
+- **initial-access-apex-accelerator-001 (REF8801 Apex Accelerator Malicious npm Packages)** — Archived 2026-12-28 (54 days dormant, entered 2026-11-04, last evidence 2026-10-12). Post-mortem: Real supply-chain attack targeting cryptocurrency/SaaS ecosystem (2 malicious npm packages @apexacc/cli and @apexacc/audit with cross-platform C2 infrastructure, 8+ malware executables, 7+ attacker C&C domains), multi-vendor evidence (Elastic Security Labs, SafeDep, Jamf). Packages removed from npm registry; infrastructure disrupted. No new exploitation campaigns or variants of the same actor observed post-remediation. Red teams should reference Elastic analysis for npm supply-chain attack tradecraft; treat new offensive leverage as low.
+
+- **initial-access-optimizely-001 (Optimizely Web Experimentation Supply-Chain Attack, CVE-2026-OPTIMJACK)** — Archived 2026-12-28 (21 days dormant, entered 2026-12-07, last evidence 2026-11-16). Post-mortem: Real supply-chain attack on web experimentation platform affecting ~178 organizations (Zoom, BBC, CNN, HSBC, IKEA, Ledger, Equifax, Salesforce, GitLab, etc.) via malicious JavaScript injection (multi-purpose payload: crypto address clipper, payment card skimmer, cookie stealer, screenshot stealer, iOS exploit kits; $7,040+ crypto losses tracked). Multi-vendor evidence (BleepingComputer, Report URI, ReversingLabs, Sonatype); 17.5-hour attack window Nov 16 2026. Remediation completed same day. No new exploitation incidents or variants observed post-remediation. Red teams should reference ReversingLabs payload analysis for supply-chain JavaScript injection tradecraft; treat new offensive leverage as low.
