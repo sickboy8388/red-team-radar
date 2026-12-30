@@ -3,32 +3,32 @@
 Persistent OSINT tracker of the offensive-security frontier — CVEs, tools, techniques, research — curated for red team operators. **TRENDS.md** is the source of truth; this dashboard is a snapshot. Updated daily with autonomous scanning; major changes detected and reported in real-time.
 
 ![trends](https://img.shields.io/badge/trends-14-3266ad?style=flat-square)
-![emerging](https://img.shields.io/badge/emerging-3-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-65-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--29-2f9e44?style=flat-square)
+![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-69-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2026--12--30-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-29)
+## Since last scan (2026-12-30)
 
-**Post-holiday continuity maintained; 12 existing seed/emerging trends confirmed stable.**
+**Post-holiday quiet baseline continues; 12 existing seed/emerging trends confirmed stable.**
 
-- **Trending toward promotion**: [Citrix NetScaler twin pre-auth RCE](TRENDS.md#observation_queue) (CVE-2026-88771/88772, CVSS 9.5) confirmed via [Tavily multi-vendor sources (CyberNewsAI, Citrix advisory)](https://www.cybernewsai.com/blog/citrix-netscaler-twin-zero-days-cve-2026-88771-cve-2026-88772). 2 independent vendors identified; awaiting tertiary security researcher technical analysis for seed promotion.
+- **New unverified findings**: [Alchimist GoLang C2 framework](TRENDS.md#observation_queue) (Cisco, single vendor), [MikroTik RouterOS CVE-2026-84411 pre-auth RCE](TRENDS.md#observation_queue) (network device axis), [JS#SMUGGLER fileless malware technique](TRENDS.md#observation_queue) (Securonix, EDR evasion), [Exfiltrator-22 LockBit-linked post-exploitation kit](TRENDS.md#observation_queue) (single vendors) — queued unverified pending secondary verification for trend-bar advancement.
+- **Citrix NetScaler remains queued**: [CVE-2026-88771/88772 (CVSS 9.5, pre-auth RCE)](TRENDS.md#observation_queue) confirmed via [Tavily multi-vendor sources (CyberNewsAI, Citrix advisory)](https://www.cybernewsai.com/blog/citrix-netscaler-twin-zero-days-cve-2026-88771-cve-2026-88772). 2 independent vendors identified; awaiting tertiary security researcher technical analysis for seed promotion.
 - **Existing trends stable**: [TeamCity](TRENDS.md#id-ci-cd-jetbrains-teamcity-auth-bypass-001), [Exchange OWA](TRENDS.md#id-initial-access-exchange-owa-001), [Microsoft IIS](TRENDS.md#id-web-microsoft-iis-auth-bypass-001), [SonicWall SMA 1000](TRENDS.md#id-initial-access-sonicwall-sma-zero-day-001), [Mitel MiCollab](TRENDS.md#id-initial-access-mitel-micollab-001), [Fortinet FortiManager](TRENDS.md#id-network-device-fortinet-fortimanager-auth-bypass-001), [NemesIIS](TRENDS.md#id-initial-access-nemesiis-001), [Java4Shell](TRENDS.md#id-web-java4shell-001), [Drupal](TRENDS.md#id-web-drupal-core-installer-rce-001), [Oracle OIM](TRENDS.md#id-initial-access-oracle-oim-001), [npm worm](TRENDS.md#id-supply-chain-npm-worm-001), [Microsoft agent-framework](TRENDS.md#id-initial-access-agent-framework-001) — all maintain 5+ vendor coverage and confirmed active exploitation tracking.
-- **Tool releases stable**: [BloodHound v9.9.2](https://github.com/SpecterOps/BloodHound), [NetExec v1.6.0](https://github.com/Pennyw0rth/NetExec), [Sliver v1.7.9](https://github.com/BishopFox/sliver), [Nuclei v3.9.0](https://github.com/projectdiscovery/nuclei), [Certipy 5.1.0](https://github.com/ly4k/Certipy), [impacket 0.9.24](https://github.com/fortra/impacket). No new releases Dec 29; baseline steady post-holiday.
-- **Coverage maintained**: [6/6 Tavily threat lanes 100% coverage](reports/2026-12-29.md). NVD blocker persistent (mitigated). CISA KEV accessible. Existing trends confirmed under sustained vendor tracking.
+- **Tool releases stable**: [BloodHound v9.9.2](https://github.com/SpecterOps/BloodHound), [NetExec v1.6.0](https://github.com/Pennyw0rth/NetExec), [Sliver v1.7.9](https://github.com/BishopFox/sliver), [Nuclei v3.9.0](https://github.com/projectdiscovery/nuclei), [Certipy 5.1.0](https://github.com/ly4k/Certipy), [impacket 0.9.24](https://github.com/fortra/impacket). No new releases Dec 30; baseline steady post-holiday.
+- **Coverage maintained**: [6/6 Tavily threat lanes 100% coverage](reports/2026-12-30.md). NVD blocker persistent (mitigated). CISA KEV accessible. Existing trends confirmed under sustained vendor tracking.
 
 ---
 
 ## Trends
 
-**seed 10 · emerging 3 · dormant 1**
+**seed 10 · emerging 2 · dormant 1**
 
 | Trend | Stage | Latest signal |
 |-------|-------|---|
 | [**Microsoft Exchange Server OWA XSS Zero-Day (CVE-2026-145693)**](TRENDS.md#id-initial-access-exchange-owa-001) | emerging | [2026-12-07](https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day) |
 | [**JetBrains TeamCity Agent Authentication Bypass (CVE-2026-136858)**](TRENDS.md#id-ci-cd-jetbrains-teamcity-auth-bypass-001) | emerging | [2026-12-03](https://www.csoonline.com/article/4256998/jetbrains-teamcity-flaw-exploited-in-the-wild-to-steal-dev-credentials.html) |
-| [**ADCS abuse & escalation**](TRENDS.md#id-ad-adcs-001) | emerging | (undated, accessed 2026-12-29) |
 | [**Microsoft agent-framework PyPI Supply-Chain Attack (Nov 2026)**](TRENDS.md#id-initial-access-agent-framework-001) | seed | [2026-11-17](https://www.endorlabs.com/learn/agent-framework-compromised-software-supply-chain-attack) |
 | [**Java4Shell OpenJDK Base64 RCE (CVE-2026-114938)**](TRENDS.md#id-web-java4shell-001) | seed | [2026-11-18](https://blog.rankiteo.com/java4shell/) |
 | [**Drupal Core Installer Critical RCE (CVE-2026-132165)**](TRENDS.md#id-web-drupal-core-installer-rce-001) | seed | [2026-12-01](https://www.tenable.com/cve/CVE-2026-136716) |
@@ -64,7 +64,7 @@ Strong single-artifact findings worthy of red team reference (not trends yet, bu
 
 ## Observation queue
 
-**65 unverified findings** awaiting secondary-source verification or age-based resolution. See [TRENDS.md#observation_queue](./TRENDS.md#observation_queue) for the full list.
+**69 unverified findings** awaiting secondary-source verification or age-based resolution. See [TRENDS.md#observation_queue](./TRENDS.md#observation_queue) for the full list.
 
 ---
 
@@ -72,11 +72,11 @@ Strong single-artifact findings worthy of red team reference (not trends yet, bu
 
 - **[TRENDS.md](./TRENDS.md)** — Single source of truth. Full trend ledger, evidence citations, dormancy tracking, strategy notes, archived trends.
 - **[observation_queue](./TRENDS.md#observation_queue)** — Below-bar unverified signals awaiting secondary corroboration or age-based resolution (~25-item cap; currently 65 items — monitor for burndown).
-- **[Latest daily report](./reports/2026-12-29.md)** — 2026-12-29 activity summary and coverage audit.
+- **[Latest daily report](./reports/2026-12-30.md)** — 2026-12-30 activity summary and coverage audit.
 - **[Latest weekly report](./reports/weekly/2026-W52.md)** — Weekly recalibration schedule.
 - **[All reports](./reports/)** — Dated daily & weekly snapshots with recalibration notes and coverage tracking.
 - **[Source registry](./SOURCES.md)** — Primary feed list, CVE/advisory watch lanes, discovery topic rotation, and verified source candidates.
 
 ---
 
-**Updated:** 2026-12-29 06:09 UTC (Daily autonomous scan)
+**Updated:** 2026-12-30 06:09 UTC (Daily autonomous scan)
