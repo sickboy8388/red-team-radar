@@ -2,22 +2,21 @@
 
 Persistent OSINT tracker of the offensive-security frontier — CVEs, tools, techniques, research — curated for red team operators. **TRENDS.md** is the source of truth; this dashboard is a snapshot. Updated daily with autonomous scanning; major changes detected and reported in real-time.
 
-![trends](https://img.shields.io/badge/trends-14-3266ad?style=flat-square)
+![trends](https://img.shields.io/badge/trends-13-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
-![watchlist](https://img.shields.io/badge/watchlist-74-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2026--12--31-2f9e44?style=flat-square)
+![watchlist](https://img.shields.io/badge/watchlist-~74-6c757d?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2027--01--01-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2026-12-31)
+## Since last scan (2027-01-01)
 
-**Year-end baseline maintained; 12 CISA KEV entries added Dec 29-30; existing 12 seed/emerging trends confirmed stable.**
+**New Year holiday baseline; all 12 seed/emerging trends stable with no new evidence Jan 1.**
 
-- **CISA KEV batch (12 new entries)**: [PaperCut MF cluster (4 CVEs)](TRENDS.md#observation_queue), [Trellix HX Console cluster (3 CVEs)](TRENDS.md#observation_queue), [Broadcom VMware vCenter command injection (CVE-2026-149566, pre-auth RCE candidate)](TRENDS.md#observation_queue), [CAREL weak credentials](TRENDS.md#observation_queue), [GLPI/Validator code-generation cluster](TRENDS.md#observation_queue) — all added to KEV Dec 29-30 with active exploitation confirmed. Broadcom VMware flagged as highest-priority seed promotion candidate if secondary vendor research obtained.
-- **npm supply-chain activity**: [Joyfill npm worm (possibly Dec 13)](TRENDS.md#observation_queue) — worm-like RAT + credential stealer targeting developer accounts; distinct from PhantomRaven and Shai-Hulud. Requires date/scope confirmation and independent corroboration for trend-bar advancement.
-- **Existing trends stable**: [TeamCity](TRENDS.md#id-ci-cd-jetbrains-teamcity-auth-bypass-001), [Exchange OWA](TRENDS.md#id-initial-access-exchange-owa-001), [Microsoft IIS](TRENDS.md#id-web-microsoft-iis-auth-bypass-001), [SonicWall SMA 1000](TRENDS.md#id-initial-access-sonicwall-sma-zero-day-001), [Mitel MiCollab](TRENDS.md#id-initial-access-mitel-micollab-001), [Fortinet FortiManager](TRENDS.md#id-network-device-fortinet-fortimanager-auth-bypass-001), [NemesIIS](TRENDS.md#id-initial-access-nemesiis-001), [Java4Shell](TRENDS.md#id-web-java4shell-001), [Drupal](TRENDS.md#id-web-drupal-core-installer-rce-001), [Oracle OIM](TRENDS.md#id-initial-access-oracle-oim-001), [npm worm](TRENDS.md#id-supply-chain-npm-worm-001), [Microsoft agent-framework](TRENDS.md#id-initial-access-agent-framework-001) — all maintain 2+ vendor coverage and confirmed active exploitation tracking; no promotions warranted.
-- **Tool releases stable**: [BloodHound v4.3.1](https://github.com/SpecterOps/BloodHound) (May 2026), [NetExec v1.6.0](https://github.com/Pennyw0rth/NetExec) (Dec 24, 2026), [Sliver v1.7.9](https://github.com/BishopFox/sliver) (Oct 25, 2026). No new releases Dec 30-31; baseline steady year-end.
-- **Coverage maintained**: [6/6 WebSearch threat lanes 100% coverage](reports/2026-12-31.md). NVD blocker persistent (mitigated via CISA KEV, WebSearch). CISA KEV accessible. Existing trends confirmed under sustained vendor tracking. Post-holiday continuity maintained.
+- **Holiday baseline maintained**: All 12 seed/emerging trends ([TeamCity](TRENDS.md#id-ci-cd-jetbrains-teamcity-auth-bypass-001), [Exchange OWA](TRENDS.md#id-initial-access-exchange-owa-001), [Microsoft IIS](TRENDS.md#id-web-microsoft-iis-auth-bypass-001), [SonicWall SMA 1000](TRENDS.md#id-initial-access-sonicwall-sma-zero-day-001), [Mitel MiCollab](TRENDS.md#id-initial-access-mitel-micollab-001), [Fortinet FortiManager](TRENDS.md#id-network-device-fortinet-fortimanager-auth-bypass-001), [NemesIIS](TRENDS.md#id-initial-access-nemesiis-001), [Java4Shell](TRENDS.md#id-web-java4shell-001), [Drupal](TRENDS.md#id-web-drupal-core-installer-rce-001), [Oracle OIM](TRENDS.md#id-initial-access-oracle-oim-001), [npm worms](TRENDS.md#id-supply-chain-npm-worm-001), [Microsoft agent-framework](TRENDS.md#id-initial-access-agent-framework-001)) confirmed stable with no new evidence Jan 1. Seasonal signal low.
+- **Tavily 6/6 threat lanes complete**: All critical threat searches (CVE, pre-auth RCE, C2 framework, EDR evasion, Kerberos relay, npm supply-chain) completed; results confirm historical/existing content. No new CRITICAL CVE clusters identified.
+- **NVD blocker persistent**: [NVD REST API blocker (4+ runs)](TRENDS.md#blockers) continues; mitigation via CISA KEV web interface + Tavily threat feeds. No new access constraints encountered.
+- **Coverage maintained**: Tavily 6/6 complete. CISA KEV accessible (no new entries 2027-01-01). GHSA session-scoped. Tool releases stable (no Jan 1 releases). See [reports/2027-01-01.md](reports/2027-01-01.md).
 
 ---
 
