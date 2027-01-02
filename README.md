@@ -5,18 +5,18 @@ Persistent OSINT tracker of the offensive-security frontier — CVEs, tools, tec
 ![trends](https://img.shields.io/badge/trends-13-3266ad?style=flat-square)
 ![accelerating](https://img.shields.io/badge/accelerating-0-e8590c?style=flat-square)
 ![watchlist](https://img.shields.io/badge/watchlist-~74-6c757d?style=flat-square)
-![updated](https://img.shields.io/badge/updated-2027--01--01-2f9e44?style=flat-square)
+![updated](https://img.shields.io/badge/updated-2027--01--02-2f9e44?style=flat-square)
 
 ---
 
-## Since last scan (2027-01-01)
+## Since last scan (2027-01-02)
 
-**New Year holiday baseline; all 12 seed/emerging trends stable with no new evidence Jan 1.**
+**Post-holiday baseline; 1 new CISA KEV entry; all 12 seed/emerging trends stable.**
 
-- **Holiday baseline maintained**: All 12 seed/emerging trends ([TeamCity](TRENDS.md#id-ci-cd-jetbrains-teamcity-auth-bypass-001), [Exchange OWA](TRENDS.md#id-initial-access-exchange-owa-001), [Microsoft IIS](TRENDS.md#id-web-microsoft-iis-auth-bypass-001), [SonicWall SMA 1000](TRENDS.md#id-initial-access-sonicwall-sma-zero-day-001), [Mitel MiCollab](TRENDS.md#id-initial-access-mitel-micollab-001), [Fortinet FortiManager](TRENDS.md#id-network-device-fortinet-fortimanager-auth-bypass-001), [NemesIIS](TRENDS.md#id-initial-access-nemesiis-001), [Java4Shell](TRENDS.md#id-web-java4shell-001), [Drupal](TRENDS.md#id-web-drupal-core-installer-rce-001), [Oracle OIM](TRENDS.md#id-initial-access-oracle-oim-001), [npm worms](TRENDS.md#id-supply-chain-npm-worm-001), [Microsoft agent-framework](TRENDS.md#id-initial-access-agent-framework-001)) confirmed stable with no new evidence Jan 1. Seasonal signal low.
-- **Tavily 6/6 threat lanes complete**: All critical threat searches (CVE, pre-auth RCE, C2 framework, EDR evasion, Kerberos relay, npm supply-chain) completed; results confirm historical/existing content. No new CRITICAL CVE clusters identified.
-- **NVD blocker persistent**: [NVD REST API blocker (4+ runs)](TRENDS.md#blockers) continues; mitigation via CISA KEV web interface + Tavily threat feeds. No new access constraints encountered.
-- **Coverage maintained**: Tavily 6/6 complete. CISA KEV accessible (no new entries 2027-01-01). GHSA session-scoped. Tool releases stable (no Jan 1 releases). See [reports/2027-01-01.md](reports/2027-01-01.md).
+- **Post-holiday baseline maintained**: All 12 seed/emerging trends ([TeamCity](TRENDS.md#id-ci-cd-jetbrains-teamcity-auth-bypass-001), [Exchange OWA](TRENDS.md#id-initial-access-exchange-owa-001), [Microsoft IIS](TRENDS.md#id-web-microsoft-iis-auth-bypass-001), [SonicWall SMA 1000](TRENDS.md#id-initial-access-sonicwall-sma-zero-day-001), [Mitel MiCollab](TRENDS.md#id-initial-access-mitel-micollab-001), [Fortinet FortiManager](TRENDS.md#id-network-device-fortinet-fortimanager-auth-bypass-001), [NemesIIS](TRENDS.md#id-initial-access-nemesiis-001), [Java4Shell](TRENDS.md#id-web-java4shell-001), [Drupal](TRENDS.md#id-web-drupal-core-installer-rce-001), [Oracle OIM](TRENDS.md#id-initial-access-oracle-oim-001), [npm worms](TRENDS.md#id-supply-chain-npm-worm-001), [Microsoft agent-framework](TRENDS.md#id-initial-access-agent-framework-001)) confirmed stable under sustained vendor coverage. No new seed promotions.
+- **WebSearch 6/6 threat lanes complete**: All critical threat searches (CVE, pre-auth RCE, C2 framework, EDR evasion, Kerberos relay, npm supply-chain) completed Jan 2; post-holiday archives show no new offensive-security research or tool releases identified.
+- **CISA KEV +1 entry**: [CVE-2026-160777 (Halo Service Solutions, Dec 31)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), infrastructure/application axis, single vendor. Awaiting secondary researcher analysis for context.
+- **NVD blocker persistent**: [NVD REST API blocker (5+ runs)](TRENDS.md#blockers) continues; mitigation via CISA KEV web interface + WebSearch threat feeds. No new access constraints. See [reports/2027-01-02.md](reports/2027-01-02.md).
 
 ---
 
